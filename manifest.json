@@ -7,3 +7,11 @@
     "activeTab",
     "storage",
     "tabs",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://balad.ir/*",
+    "https://*.balad.ir/*"
+  ],
+  "background": {
