@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "اسکرپر بلد و نشان",
+  "version": "1.0.0",
+  "description": "افزونه برای اسکرپینگ کسب‌وکارها از بلد و نشان با قابلیت فیلتر و ذخیره در CSV",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
