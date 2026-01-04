@@ -15,3 +15,11 @@
     "https://*.balad.ir/*"
   ],
   "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://balad.ir/*", "https://*.balad.ir/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
