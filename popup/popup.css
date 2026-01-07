@@ -13,3 +13,11 @@ body {
   color: #333;
 }
 
+.container {
+  background: white;
+  margin: 0;
+  padding: 20px;
+  min-height: 500px;
+}
+
+header {
