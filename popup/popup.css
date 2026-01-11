@@ -58,3 +58,11 @@ label {
 input[type="text"] {
   width: 100%;
   padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+  direction: rtl;
+  text-align: right;
+}
+
