@@ -66,3 +66,10 @@ input[type="text"] {
   text-align: right;
 }
 
+input[type="text"]:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+input[type="checkbox"] {
+  margin-left: 8px;
