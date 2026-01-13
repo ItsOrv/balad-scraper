@@ -81,3 +81,10 @@ input[type="checkbox"] {
 .filter-group {
   margin-bottom: 12px;
 }
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-group label {
+  display: flex;
