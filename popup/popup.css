@@ -88,3 +88,11 @@ input[type="checkbox"] {
 
 .filter-group label {
   display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
