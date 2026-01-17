@@ -125,3 +125,11 @@ input[type="checkbox"] {
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: #dc3545;
+  color: white;
+}
+
