@@ -148,3 +148,10 @@ input[type="checkbox"] {
   background: #218838;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+}
+
+.progress-section {
+  margin-top: 15px;
+}
+
+.progress-info {
