@@ -155,3 +155,11 @@ input[type="checkbox"] {
 }
 
 .progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.progress-bar {
