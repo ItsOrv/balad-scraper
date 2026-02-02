@@ -13,3 +13,10 @@ const stopBtn = document.getElementById('stopBtn');
 const downloadBtn = document.getElementById('downloadBtn');
 const progressSection = document.getElementById('progressSection');
 const progressText = document.getElementById('progressText');
+const progressCount = document.getElementById('progressCount');
+const progressFill = document.getElementById('progressFill');
+const statusMessage = document.getElementById('statusMessage');
+
+// Load saved state
+chrome.storage.local.get(['scrapingState', 'scrapedData'], (result) => {
+  if (result.scrapingState && result.scrapingState.isScraping) {
