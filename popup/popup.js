@@ -20,3 +20,11 @@ const statusMessage = document.getElementById('statusMessage');
 // Load saved state
 chrome.storage.local.get(['scrapingState', 'scrapedData'], (result) => {
   if (result.scrapingState && result.scrapingState.isScraping) {
+    isScraping = true;
+    updateUIForScraping(true);
+    updateProgress(result.scrapingState.count || 0);
+  }
+  
+  if (result.scrapedData && result.scrapedData.length > 0) {
+    downloadBtn.style.display = 'inline-block';
+  }
