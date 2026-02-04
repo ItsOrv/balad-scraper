@@ -35,3 +35,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'scraping-progress') {
     updateProgress(message.count);
   } else if (message.type === 'scraping-complete') {
+    isScraping = false;
+    updateUIForScraping(false);
+    showStatus('اسکرپینگ با موفقیت انجام شد!', 'success');
+    downloadBtn.style.display = 'inline-block';
+  } else if (message.type === 'scraping-error') {
+    isScraping = false;
+    updateUIForScraping(false);
