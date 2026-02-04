@@ -28,3 +28,10 @@ chrome.storage.local.get(['scrapingState', 'scrapedData'], (result) => {
   if (result.scrapedData && result.scrapedData.length > 0) {
     downloadBtn.style.display = 'inline-block';
   }
+});
+
+// Listen for progress updates from background script
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === 'scraping-progress') {
+    updateProgress(message.count);
+  } else if (message.type === 'scraping-complete') {
