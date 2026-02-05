@@ -42,3 +42,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   } else if (message.type === 'scraping-error') {
     isScraping = false;
     updateUIForScraping(false);
+    showStatus('خطا: ' + message.error, 'error');
+  } else if (message.type === 'scraping-stopped') {
+    isScraping = false;
+    updateUIForScraping(false);
+    showStatus('اسکرپینگ متوقف شد.', 'info');
+  }
+});
+
