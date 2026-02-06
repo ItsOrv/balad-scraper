@@ -50,3 +50,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
+// Start scraping
+startBtn.addEventListener('click', async () => {
+  const location = locationInput.value.trim();
+  
+  if (!location) {
+    showStatus('لطفاً شهر یا استان را وارد کنید.', 'error');
+    return;
