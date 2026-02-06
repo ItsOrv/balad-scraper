@@ -57,3 +57,11 @@ startBtn.addEventListener('click', async () => {
   if (!location) {
     showStatus('لطفاً شهر یا استان را وارد کنید.', 'error');
     return;
+  }
+
+  // Get current active tab
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  
+  if (!tab.url || !tab.url.includes('balad.ir')) {
+    showStatus('لطفاً ابتدا به سایت balad.ir بروید و جستجوی مورد نظر را انجام دهید.', 'error');
+    return;
