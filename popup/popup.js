@@ -65,3 +65,10 @@ startBtn.addEventListener('click', async () => {
   if (!tab.url || !tab.url.includes('balad.ir')) {
     showStatus('لطفاً ابتدا به سایت balad.ir بروید و جستجوی مورد نظر را انجام دهید.', 'error');
     return;
+  }
+
+  const filters = {
+    businessName: businessNameInput.value.trim(),
+    hasEmail: hasEmailCheckbox.checked,
+    hasWebsite: hasWebsiteCheckbox.checked,
+    category: categoryInput.value.trim()
