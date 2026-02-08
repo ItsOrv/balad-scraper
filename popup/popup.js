@@ -72,3 +72,11 @@ startBtn.addEventListener('click', async () => {
     hasEmail: hasEmailCheckbox.checked,
     hasWebsite: hasWebsiteCheckbox.checked,
     category: categoryInput.value.trim()
+  };
+
+  const scrapeDetails = document.getElementById('scrapeDetails').checked;
+
+  // Send message to background script
+  chrome.runtime.sendMessage({
+    type: 'start-scraping',
+    location: location,
