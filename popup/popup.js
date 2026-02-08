@@ -80,3 +80,10 @@ startBtn.addEventListener('click', async () => {
   chrome.runtime.sendMessage({
     type: 'start-scraping',
     location: location,
+    filters: filters,
+    scrapeDetails: scrapeDetails,
+    tabId: tab.id
+  });
+
+  isScraping = true;
+  updateUIForScraping(true);
