@@ -87,3 +87,11 @@ startBtn.addEventListener('click', async () => {
 
   isScraping = true;
   updateUIForScraping(true);
+  showStatus('در حال شروع اسکرپینگ...', 'info');
+});
+
+// Stop scraping
+stopBtn.addEventListener('click', () => {
+  chrome.runtime.sendMessage({ type: 'stop-scraping' });
+  isScraping = false;
+  updateUIForScraping(false);
