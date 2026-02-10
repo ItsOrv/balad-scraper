@@ -102,3 +102,11 @@ downloadBtn.addEventListener('click', async () => {
   const startTime = Date.now();
   const runId = 'run-' + Date.now();
   console.log('[DOWNLOAD] Starting download process...');
+  
+  // #region agent log
+  fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:101',message:'Download button clicked',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'A'})}).catch(()=>{});
+  // #endregion
+  
+  try {
+    showStatus('در حال آماده‌سازی فایل CSV...', 'info');
+    console.log('[DOWNLOAD] Step 1: Preparing CSV...');
