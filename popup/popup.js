@@ -95,3 +95,10 @@ stopBtn.addEventListener('click', () => {
   chrome.runtime.sendMessage({ type: 'stop-scraping' });
   isScraping = false;
   updateUIForScraping(false);
+});
+
+// Download CSV - Using chrome.downloads API directly (most stable, no executeScript needed)
+downloadBtn.addEventListener('click', async () => {
+  const startTime = Date.now();
+  const runId = 'run-' + Date.now();
+  console.log('[DOWNLOAD] Starting download process...');
