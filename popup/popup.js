@@ -110,3 +110,10 @@ downloadBtn.addEventListener('click', async () => {
   try {
     showStatus('در حال آماده‌سازی فایل CSV...', 'info');
     console.log('[DOWNLOAD] Step 1: Preparing CSV...');
+    
+    // Check if data exists
+    console.log('[DOWNLOAD] Step 2: Checking storage for scrapedData...');
+    const result = await chrome.storage.local.get(['scrapedData']);
+    const dataSize = result.scrapedData ? result.scrapedData.length : 0;
+    console.log('[DOWNLOAD] Storage result:', { 
+      hasData: !!result.scrapedData, 
