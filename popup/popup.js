@@ -117,3 +117,11 @@ downloadBtn.addEventListener('click', async () => {
     const dataSize = result.scrapedData ? result.scrapedData.length : 0;
     console.log('[DOWNLOAD] Storage result:', { 
       hasData: !!result.scrapedData, 
+      dataLength: dataSize
+    });
+    
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:115',message:'Storage data retrieved',data:{hasData:!!result.scrapedData,dataLength:dataSize,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'B'})}).catch(()=>{});
+    // #endregion
+    
+    if (!result.scrapedData || result.scrapedData.length === 0) {
