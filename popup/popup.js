@@ -125,3 +125,10 @@ downloadBtn.addEventListener('click', async () => {
     // #endregion
     
     if (!result.scrapedData || result.scrapedData.length === 0) {
+      console.warn('[DOWNLOAD] No data found in storage');
+      showStatus('هیچ داده‌ای برای دانلود وجود ندارد. لطفاً ابتدا اسکرپینگ را انجام دهید.', 'error');
+      return;
+    }
+    
+    // Generate CSV content
+    console.log('[DOWNLOAD] Step 3: Generating CSV content...');
