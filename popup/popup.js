@@ -132,3 +132,11 @@ downloadBtn.addEventListener('click', async () => {
     
     // Generate CSV content
     console.log('[DOWNLOAD] Step 3: Generating CSV content...');
+    const csvContent = generateCSVContent(result.scrapedData);
+    const csvSize = csvContent.length;
+    const csvSizeKB = csvSize / 1024;
+    console.log('[DOWNLOAD] CSV generated:', { 
+      size: csvSize, 
+      sizeKB: csvSizeKB.toFixed(2) + ' KB',
+      firstChars: csvContent.substring(0, 100) 
+    });
