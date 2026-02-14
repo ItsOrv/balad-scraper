@@ -147,3 +147,10 @@ downloadBtn.addEventListener('click', async () => {
     
     const filename = `balad-scraped-data-${Date.now()}.csv`;
     console.log('[DOWNLOAD] Filename:', filename);
+    
+    // Use content script for download - avoids service worker data URL crash
+    console.log('[DOWNLOAD] Step 4: Sending CSV to content script for download...');
+    
+    // #region agent log
+    try {
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:140',message:'Before tabs.query',data:{csvSize:csvSize,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW10'})}).catch(e=>console.warn('Log fetch failed:',e));
