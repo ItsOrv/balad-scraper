@@ -140,3 +140,10 @@ downloadBtn.addEventListener('click', async () => {
       sizeKB: csvSizeKB.toFixed(2) + ' KB',
       firstChars: csvContent.substring(0, 100) 
     });
+    
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:130',message:'CSV content generated',data:{csvSize:csvSize,csvSizeKB:csvSizeKB.toFixed(2),runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'C'})}).catch(()=>{});
+    // #endregion
+    
+    const filename = `balad-scraped-data-${Date.now()}.csv`;
+    console.log('[DOWNLOAD] Filename:', filename);
