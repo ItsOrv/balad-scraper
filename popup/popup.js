@@ -154,3 +154,11 @@ downloadBtn.addEventListener('click', async () => {
     // #region agent log
     try {
       fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:140',message:'Before tabs.query',data:{csvSize:csvSize,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW10'})}).catch(e=>console.warn('Log fetch failed:',e));
+    } catch(e) {}
+    // #endregion
+    
+    // Send to content script instead of background (avoids data URL crash)
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      // #region agent log
+      try {
+        fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:148',message:'tabs.query callback',data:{tabsFound:tabs?.length||0,firstTabUrl:tabs?.[0]?.url?.substring(0,50)||'none',runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW11'})}).catch(e=>console.warn('Log fetch failed:',e));
