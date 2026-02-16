@@ -169,3 +169,11 @@ downloadBtn.addEventListener('click', async () => {
         console.warn('[DOWNLOAD] No suitable tab, using popup fallback');
         // #region agent log
         try {
+          fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:153',message:'No suitable tab, using popup fallback',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW12'})}).catch(e=>console.warn('Log fetch failed:',e));
+        } catch(e) {}
+        // #endregion
+        downloadCSVFromPopup(csvContent, result.scrapedData.length, filename);
+        return;
+      }
+      
+      // #region agent log
