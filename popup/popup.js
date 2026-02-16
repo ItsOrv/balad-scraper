@@ -162,3 +162,10 @@ downloadBtn.addEventListener('click', async () => {
       // #region agent log
       try {
         fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:148',message:'tabs.query callback',data:{tabsFound:tabs?.length||0,firstTabUrl:tabs?.[0]?.url?.substring(0,50)||'none',runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW11'})}).catch(e=>console.warn('Log fetch failed:',e));
+      } catch(e) {}
+      // #endregion
+      
+      if (!tabs[0] || !tabs[0].url || (!tabs[0].url.startsWith('http://') && !tabs[0].url.startsWith('https://'))) {
+        console.warn('[DOWNLOAD] No suitable tab, using popup fallback');
+        // #region agent log
+        try {
