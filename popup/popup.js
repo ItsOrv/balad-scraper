@@ -192,3 +192,10 @@ downloadBtn.addEventListener('click', async () => {
         console.log('[DOWNLOAD] chrome.runtime.lastError:', chrome.runtime.lastError);
         
         // #region agent log
+        fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:150',message:'Content script response received',data:{elapsed:elapsed,hasResponse:!!response,success:response?.success,error:response?.error,lastError:chrome.runtime.lastError?.message,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'FIX2'})}).catch(()=>{});
+        // #endregion
+        
+        if (chrome.runtime.lastError) {
+          console.error('[DOWNLOAD] Error sending message to content script:', {
+            error: chrome.runtime.lastError.message
+          });
