@@ -184,3 +184,11 @@ downloadBtn.addEventListener('click', async () => {
       
       chrome.tabs.sendMessage(tabs[0].id, {
         type: 'download-csv-file',
+        csvContent: csvContent,
+        filename: filename
+      }, (response) => {
+        const elapsed = Date.now() - startTime;
+        console.log('[DOWNLOAD] Content script response after', elapsed + 'ms:', response);
+        console.log('[DOWNLOAD] chrome.runtime.lastError:', chrome.runtime.lastError);
+        
+        // #region agent log
