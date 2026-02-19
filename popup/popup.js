@@ -199,3 +199,11 @@ downloadBtn.addEventListener('click', async () => {
           console.error('[DOWNLOAD] Error sending message to content script:', {
             error: chrome.runtime.lastError.message
           });
+          showStatus('خطا در ارسال پیام: ' + chrome.runtime.lastError.message, 'error');
+          // Fallback: try direct download from popup
+          console.log('[DOWNLOAD] Trying popup fallback...');
+          downloadCSVFromPopup(csvContent, result.scrapedData.length, filename);
+          return;
+        }
+        
+        if (response && response.success) {
