@@ -207,3 +207,10 @@ downloadBtn.addEventListener('click', async () => {
         }
         
         if (response && response.success) {
+          console.log('[DOWNLOAD] ✅ Download successful via content script!');
+          
+          // #region agent log
+          fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:165',message:'Download successful via content script',data:{elapsed:elapsed,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'FIX3'})}).catch(()=>{});
+          // #endregion
+          
+          showStatus(`فایل CSV با ${result.scrapedData.length} کسب‌وکار با موفقیت دانلود شد!`, 'success');
