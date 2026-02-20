@@ -214,3 +214,11 @@ downloadBtn.addEventListener('click', async () => {
           // #endregion
           
           showStatus(`فایل CSV با ${result.scrapedData.length} کسب‌وکار با موفقیت دانلود شد!`, 'success');
+        } else {
+          console.warn('[DOWNLOAD] Content script download failed, trying popup fallback');
+          downloadCSVFromPopup(csvContent, result.scrapedData.length, filename);
+        }
+      });
+    });
+    
+    console.log('[DOWNLOAD] Message sent, waiting for response...');
