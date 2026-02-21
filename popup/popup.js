@@ -222,3 +222,10 @@ downloadBtn.addEventListener('click', async () => {
     });
     
     console.log('[DOWNLOAD] Message sent, waiting for response...');
+  } catch (error) {
+    const elapsed = Date.now() - startTime;
+    console.error('[DOWNLOAD] ❌ Exception caught after', elapsed + 'ms:', {
+      error: error.message,
+      stack: error.stack,
+      name: error.name
+    });
