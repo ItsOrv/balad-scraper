@@ -237,3 +237,10 @@ downloadBtn.addEventListener('click', async () => {
     showStatus('خطا در دانلود: ' + error.message, 'error');
   }
 });
+
+// Fallback: Download from popup using simple blob method - NO CLEANUP
+function downloadCSVFromPopup(csvContent, count, filename) {
+  const startTime = Date.now();
+  console.log('[POPUP-DOWNLOAD] Starting popup download fallback...');
+  
+  try {
