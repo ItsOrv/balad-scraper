@@ -229,3 +229,11 @@ downloadBtn.addEventListener('click', async () => {
       stack: error.stack,
       name: error.name
     });
+    
+    // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'popup.js:189',message:'Exception in download handler',data:{error:error.message,stack:error.stack,name:error.name,elapsed:elapsed,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H'})}).catch(()=>{});
+    // #endregion
+    
+    showStatus('خطا در دانلود: ' + error.message, 'error');
+  }
+});
