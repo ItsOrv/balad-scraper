@@ -244,3 +244,11 @@ function downloadCSVFromPopup(csvContent, count, filename) {
   console.log('[POPUP-DOWNLOAD] Starting popup download fallback...');
   
   try {
+    showStatus('در حال دانلود فایل...', 'info');
+    console.log('[POPUP-DOWNLOAD] Step 1: Creating blob...');
+    
+    // Create blob
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    console.log('[POPUP-DOWNLOAD] Blob created:', { 
+      size: blob.size, 
+      type: blob.type 
