@@ -259,3 +259,10 @@ function downloadCSVFromPopup(csvContent, count, filename) {
     
     // Create download link
     console.log('[POPUP-DOWNLOAD] Step 2: Creating download link...');
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename || `balad-scraped-data-${Date.now()}.csv`;
+    link.style.display = 'none';
+    console.log('[POPUP-DOWNLOAD] Link created:', { 
+      href: link.href, 
+      download: link.download 
