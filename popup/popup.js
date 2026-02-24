@@ -252,3 +252,10 @@ function downloadCSVFromPopup(csvContent, count, filename) {
     console.log('[POPUP-DOWNLOAD] Blob created:', { 
       size: blob.size, 
       type: blob.type 
+    });
+    
+    const url = URL.createObjectURL(blob);
+    console.log('[POPUP-DOWNLOAD] Blob URL created:', url);
+    
+    // Create download link
+    console.log('[POPUP-DOWNLOAD] Step 2: Creating download link...');
