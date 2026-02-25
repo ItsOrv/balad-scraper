@@ -266,3 +266,11 @@ function downloadCSVFromPopup(csvContent, count, filename) {
     console.log('[POPUP-DOWNLOAD] Link created:', { 
       href: link.href, 
       download: link.download 
+    });
+    
+    // Append and click
+    console.log('[POPUP-DOWNLOAD] Step 3: Appending link to body...');
+    document.body.appendChild(link);
+    console.log('[POPUP-DOWNLOAD] Link appended to body');
+    
+    // Use setTimeout to ensure DOM is ready
