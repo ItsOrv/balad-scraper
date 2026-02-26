@@ -281,3 +281,11 @@ function downloadCSVFromPopup(csvContent, count, filename) {
         console.log('[POPUP-DOWNLOAD] ✅ Link clicked successfully');
         // NO CLEANUP - browser automatically handles blob URL cleanup
         // This prevents crashes that occur during manual cleanup
+        showStatus(`فایل CSV با ${count} کسب‌وکار دانلود شد!`, 'success');
+      } catch (e) {
+        console.error('[POPUP-DOWNLOAD] ❌ Click failed:', {
+          error: e.message,
+          stack: e.stack,
+          name: e.name
+        });
+        // Try window.open as last resort
