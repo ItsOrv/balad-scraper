@@ -274,3 +274,10 @@ function downloadCSVFromPopup(csvContent, count, filename) {
     console.log('[POPUP-DOWNLOAD] Link appended to body');
     
     // Use setTimeout to ensure DOM is ready
+    setTimeout(() => {
+      try {
+        console.log('[POPUP-DOWNLOAD] Step 4: Clicking link...');
+        link.click();
+        console.log('[POPUP-DOWNLOAD] ✅ Link clicked successfully');
+        // NO CLEANUP - browser automatically handles blob URL cleanup
+        // This prevents crashes that occur during manual cleanup
