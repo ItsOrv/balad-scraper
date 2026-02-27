@@ -289,3 +289,10 @@ function downloadCSVFromPopup(csvContent, count, filename) {
           name: e.name
         });
         // Try window.open as last resort
+        console.log('[POPUP-DOWNLOAD] Trying window.open as last resort...');
+        try {
+          window.open(url, '_blank');
+          console.log('[POPUP-DOWNLOAD] window.open called');
+          showStatus('فایل آماده است. اگر دانلود نشد، از پنجره جدید save کنید.', 'info');
+        } catch (openError) {
+          console.error('[POPUP-DOWNLOAD] ❌ window.open also failed:', {
