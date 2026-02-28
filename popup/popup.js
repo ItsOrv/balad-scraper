@@ -304,3 +304,10 @@ function downloadCSVFromPopup(csvContent, count, filename) {
       }
     }, 10);
   } catch (error) {
+    const elapsed = Date.now() - startTime;
+    console.error('[POPUP-DOWNLOAD] ❌ Exception caught after', elapsed + 'ms:', {
+      error: error.message,
+      stack: error.stack,
+      name: error.name
+    });
+    showStatus('خطا در دانلود: ' + error.message, 'error');
