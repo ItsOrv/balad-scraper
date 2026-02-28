@@ -296,3 +296,11 @@ function downloadCSVFromPopup(csvContent, count, filename) {
           showStatus('فایل آماده است. اگر دانلود نشد، از پنجره جدید save کنید.', 'info');
         } catch (openError) {
           console.error('[POPUP-DOWNLOAD] ❌ window.open also failed:', {
+            error: openError.message,
+            stack: openError.stack
+          });
+          showStatus('خطا در دانلود: ' + e.message, 'error');
+        }
+      }
+    }, 10);
+  } catch (error) {
