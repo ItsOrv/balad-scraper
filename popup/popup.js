@@ -311,3 +311,11 @@ function downloadCSVFromPopup(csvContent, count, filename) {
       name: error.name
     });
     showStatus('خطا در دانلود: ' + error.message, 'error');
+  }
+}
+
+// Generate CSV content
+function generateCSVContent(businesses) {
+  const headers = ['نام کسب‌وکار', 'آدرس', 'شماره تلفن', 'ایمیل', 'وب‌سایت', 'دسته‌بندی'];
+  
+  const escapeCSV = (field) => {
