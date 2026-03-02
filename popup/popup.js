@@ -326,3 +326,11 @@ function generateCSVContent(businesses) {
     }
     return str;
   };
+  
+  const rows = businesses.map(business => {
+    return [
+      escapeCSV(business.name || ''),
+      escapeCSV(business.address || ''),
+      escapeCSV(business.phone || ''),
+      escapeCSV(business.email || ''),
+      escapeCSV(business.website || ''),
