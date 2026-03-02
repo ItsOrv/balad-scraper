@@ -319,3 +319,10 @@ function generateCSVContent(businesses) {
   const headers = ['نام کسب‌وکار', 'آدرس', 'شماره تلفن', 'ایمیل', 'وب‌سایت', 'دسته‌بندی'];
   
   const escapeCSV = (field) => {
+    if (field === null || field === undefined) return '';
+    const str = String(field);
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return '"' + str.replace(/"/g, '""') + '"';
+    }
+    return str;
+  };
