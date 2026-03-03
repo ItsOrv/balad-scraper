@@ -334,3 +334,10 @@ function generateCSVContent(businesses) {
       escapeCSV(business.phone || ''),
       escapeCSV(business.email || ''),
       escapeCSV(business.website || ''),
+      escapeCSV(business.category || '')
+    ].join(',');
+  });
+  
+  const csvContent = [headers.join(','), ...rows].join('\n');
+  const BOM = '\uFEFF';
+  return BOM + csvContent;
