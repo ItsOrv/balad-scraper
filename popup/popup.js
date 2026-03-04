@@ -349,3 +349,10 @@ function updateUIForScraping(scraping) {
   startBtn.style.display = scraping ? 'none' : 'inline-block';
   stopBtn.style.display = scraping ? 'inline-block' : 'none';
   progressSection.style.display = scraping ? 'block' : 'none';
+  
+  // Disable inputs during scraping
+  locationInput.disabled = scraping;
+  businessNameInput.disabled = scraping;
+  hasEmailCheckbox.disabled = scraping;
+  hasWebsiteCheckbox.disabled = scraping;
+  categoryInput.disabled = scraping;
