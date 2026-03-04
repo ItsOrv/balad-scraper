@@ -341,3 +341,11 @@ function generateCSVContent(businesses) {
   const csvContent = [headers.join(','), ...rows].join('\n');
   const BOM = '\uFEFF';
   return BOM + csvContent;
+}
+
+// Update UI for scraping state
+function updateUIForScraping(scraping) {
+  startBtn.disabled = scraping;
+  startBtn.style.display = scraping ? 'none' : 'inline-block';
+  stopBtn.style.display = scraping ? 'inline-block' : 'none';
+  progressSection.style.display = scraping ? 'block' : 'none';
