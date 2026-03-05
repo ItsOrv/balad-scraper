@@ -356,3 +356,11 @@ function updateUIForScraping(scraping) {
   hasEmailCheckbox.disabled = scraping;
   hasWebsiteCheckbox.disabled = scraping;
   categoryInput.disabled = scraping;
+}
+
+// Update progress
+function updateProgress(count) {
+  progressCount.textContent = `${count} کسب‌وکار`;
+  progressText.textContent = 'در حال اسکرپینگ...';
+  // Simple progress bar (can be enhanced with total count)
+  progressFill.style.width = '100%';
