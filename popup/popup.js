@@ -371,3 +371,10 @@ function showStatus(message, type) {
   statusMessage.textContent = message;
   statusMessage.className = `status-message ${type}`;
   
+  if (type === 'success' || type === 'error') {
+    setTimeout(() => {
+      statusMessage.style.display = 'none';
+    }, 5000);
+  }
+}
+
