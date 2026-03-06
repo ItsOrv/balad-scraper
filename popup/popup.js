@@ -364,3 +364,10 @@ function updateProgress(count) {
   progressText.textContent = 'در حال اسکرپینگ...';
   // Simple progress bar (can be enhanced with total count)
   progressFill.style.width = '100%';
+}
+
+// Show status message
+function showStatus(message, type) {
+  statusMessage.textContent = message;
+  statusMessage.className = `status-message ${type}`;
+  
