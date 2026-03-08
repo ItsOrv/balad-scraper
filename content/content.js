@@ -6,3 +6,10 @@ function waitForPageLoad() {
     if (document.readyState === 'complete') {
       resolve();
     } else {
+      window.addEventListener('load', resolve);
+    }
+  });
+}
+
+// Wait for element to appear
+function waitForElement(selector, timeout = 10000) {
