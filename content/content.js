@@ -21,3 +21,10 @@ function waitForElement(selector, timeout = 10000) {
     }
 
     const observer = new MutationObserver((mutations, obs) => {
+      const element = document.querySelector(selector);
+      if (element) {
+        obs.disconnect();
+        resolve(element);
+      }
+    });
+
