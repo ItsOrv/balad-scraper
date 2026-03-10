@@ -28,3 +28,11 @@ function waitForElement(selector, timeout = 10000) {
       }
     });
 
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    setTimeout(() => {
+      observer.disconnect();
+      reject(new Error(`Element ${selector} not found within ${timeout}ms`));
