@@ -36,3 +36,10 @@ function waitForElement(selector, timeout = 10000) {
     setTimeout(() => {
       observer.disconnect();
       reject(new Error(`Element ${selector} not found within ${timeout}ms`));
+    }, timeout);
+  });
+}
+
+// Extract data from Next.js __NEXT_DATA__ script tag
+function extractDataFromNextJS() {
+  const nextDataScript = document.getElementById('__NEXT_DATA__');
