@@ -43,3 +43,11 @@ function waitForElement(selector, timeout = 10000) {
 // Extract data from Next.js __NEXT_DATA__ script tag
 function extractDataFromNextJS() {
   const nextDataScript = document.getElementById('__NEXT_DATA__');
+  if (nextDataScript) {
+    try {
+      const data = JSON.parse(nextDataScript.textContent);
+      return data;
+    } catch (e) {
+      console.error('Error parsing __NEXT_DATA__:', e);
+    }
+  }
