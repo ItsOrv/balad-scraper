@@ -51,3 +51,10 @@ function extractDataFromNextJS() {
       console.error('Error parsing __NEXT_DATA__:', e);
     }
   }
+  return null;
+}
+
+// Extract businesses from Next.js data structure
+function extractBusinessesFromData(nextData) {
+  const businesses = [];
+  
