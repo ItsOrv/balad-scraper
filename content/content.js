@@ -58,3 +58,11 @@ function extractDataFromNextJS() {
 function extractBusinessesFromData(nextData) {
   const businesses = [];
   
+  if (!nextData || !nextData.props || !nextData.props.pageProps) {
+    return businesses;
+  }
+
+  const pageProps = nextData.props.pageProps;
+  
+  // Check for widgets data
+  if (pageProps.data && pageProps.data.widgets) {
