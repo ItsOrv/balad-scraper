@@ -66,3 +66,10 @@ function extractBusinessesFromData(nextData) {
   
   // Check for widgets data
   if (pageProps.data && pageProps.data.widgets) {
+    pageProps.data.widgets.forEach(widget => {
+      if (widget.type === 'horizontal_list' && widget.data && widget.data.items) {
+        widget.data.items.forEach(item => {
+          if (item.name) {
+            businesses.push({
+              name: item.name || '',
+              address: item.centerPoint ? `مختصات: ${item.centerPoint.coordinates.join(', ')}` : '',
