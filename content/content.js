@@ -73,3 +73,11 @@ function extractBusinessesFromData(nextData) {
             businesses.push({
               name: item.name || '',
               address: item.centerPoint ? `مختصات: ${item.centerPoint.coordinates.join(', ')}` : '',
+              phone: '', // Phone not in this structure - will be filled from detail page
+              email: '', // Email not in this structure - will be filled from detail page
+              website: item.urlTitle ? `https://balad.ir/${item.urlTitle}` : '',
+              category: item.category || '',
+              token: item.token || '', // Token for detail page access
+              detailUrl: item.token ? `https://balad.ir/poi/${item.token}` : (item.urlTitle ? `https://balad.ir/${item.urlTitle}` : '')
+            });
+          }
