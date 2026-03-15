@@ -88,3 +88,11 @@ function extractBusinessesFromData(nextData) {
         widget.data.items.forEach(item => {
           if (item.text) {
             businesses.push({
+              name: item.text || '',
+              address: '',
+              phone: '',
+              email: '',
+              website: item.link && item.link.page ? `https://balad.ir/${item.link.page}` : '',
+              category: ''
+            });
+          }
