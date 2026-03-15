@@ -81,3 +81,10 @@ function extractBusinessesFromData(nextData) {
               detailUrl: item.token ? `https://balad.ir/poi/${item.token}` : (item.urlTitle ? `https://balad.ir/${item.urlTitle}` : '')
             });
           }
+        });
+      }
+      
+      if (widget.type === 'stacked-list' && widget.data && widget.data.items) {
+        widget.data.items.forEach(item => {
+          if (item.text) {
+            businesses.push({
