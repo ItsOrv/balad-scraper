@@ -96,3 +96,10 @@ function extractBusinessesFromData(nextData) {
               category: ''
             });
           }
+        });
+      }
+    });
+  }
+
+  return businesses;
+}
