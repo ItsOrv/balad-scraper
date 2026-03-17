@@ -103,3 +103,11 @@ function extractBusinessesFromData(nextData) {
 
   return businesses;
 }
+
+// Extract business data from DOM (fallback method)
+function scrapeCurrentPageFromDOM() {
+  const businesses = [];
+  
+  // Try to find POI items in the DOM
+  // Based on the HTML structure, look for elements with specific classes
+  const poiSelectors = [
