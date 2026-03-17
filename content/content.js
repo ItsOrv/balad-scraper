@@ -111,3 +111,10 @@ function scrapeCurrentPageFromDOM() {
   // Try to find POI items in the DOM
   // Based on the HTML structure, look for elements with specific classes
   const poiSelectors = [
+    'a[href*="/poi/"]',
+    'a[href*="/maps/"]',
+    '[class*="PoiItem"]',
+    '[class*="poi-item"]',
+    '[class*="business"]',
+    '[class*="result"]',
+    'li[class*="Item"]'
