@@ -118,3 +118,11 @@ function scrapeCurrentPageFromDOM() {
     '[class*="business"]',
     '[class*="result"]',
     'li[class*="Item"]'
+  ];
+
+  let foundElements = [];
+  poiSelectors.forEach(selector => {
+    const elements = document.querySelectorAll(selector);
+    elements.forEach(el => {
+      if (!foundElements.includes(el)) {
+        foundElements.push(el);
