@@ -133,3 +133,11 @@ function scrapeCurrentPageFromDOM() {
   foundElements.forEach((card, index) => {
     try {
       const business = {
+        name: '',
+        address: '',
+        phone: '',
+        email: '',
+        website: '',
+        category: ''
+      };
+
