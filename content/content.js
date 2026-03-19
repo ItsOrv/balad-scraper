@@ -126,3 +126,10 @@ function scrapeCurrentPageFromDOM() {
     elements.forEach(el => {
       if (!foundElements.includes(el)) {
         foundElements.push(el);
+      }
+    });
+  });
+
+  foundElements.forEach((card, index) => {
+    try {
+      const business = {
