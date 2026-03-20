@@ -141,3 +141,10 @@ function scrapeCurrentPageFromDOM() {
         category: ''
       };
 
+      // Extract name - try multiple selectors
+      const nameSelectors = [
+        'h2', 'h3', 'h4',
+        '[class*="name"]',
+        '[class*="title"]',
+        '[class*="Name"]',
+        '[class*="Title"]',
