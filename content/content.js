@@ -156,3 +156,10 @@ function scrapeCurrentPageFromDOM() {
         if (nameEl && nameEl.textContent && nameEl.textContent.trim()) {
           business.name = nameEl.textContent.trim();
           break;
+        }
+      }
+      
+      // If no name found, try card's own text
+      if (!business.name && card.textContent) {
+        business.name = card.textContent.trim().split('\n')[0].substring(0, 100);
+      }
