@@ -148,3 +148,11 @@ function scrapeCurrentPageFromDOM() {
         '[class*="title"]',
         '[class*="Name"]',
         '[class*="Title"]',
+        'a'
+      ];
+      
+      for (const selector of nameSelectors) {
+        const nameEl = card.querySelector(selector);
+        if (nameEl && nameEl.textContent && nameEl.textContent.trim()) {
+          business.name = nameEl.textContent.trim();
+          break;
