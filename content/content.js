@@ -163,3 +163,11 @@ function scrapeCurrentPageFromDOM() {
       if (!business.name && card.textContent) {
         business.name = card.textContent.trim().split('\n')[0].substring(0, 100);
       }
+
+      // Extract address
+      const addressSelectors = [
+        '[class*="address"]',
+        '[class*="location"]',
+        '[class*="Address"]',
+        '[class*="Location"]'
+      ];
