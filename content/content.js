@@ -171,3 +171,10 @@ function scrapeCurrentPageFromDOM() {
         '[class*="Address"]',
         '[class*="Location"]'
       ];
+      for (const selector of addressSelectors) {
+        const addressEl = card.querySelector(selector);
+        if (addressEl && addressEl.textContent) {
+          business.address = addressEl.textContent.trim();
+          break;
+        }
+      }
