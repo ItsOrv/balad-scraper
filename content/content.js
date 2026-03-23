@@ -178,3 +178,11 @@ function scrapeCurrentPageFromDOM() {
           break;
         }
       }
+
+      // Extract phone
+      const phoneEl = card.querySelector('a[href^="tel:"]');
+      if (phoneEl) {
+        business.phone = phoneEl.getAttribute('href')?.replace('tel:', '') || phoneEl.textContent.trim();
+      }
+
+      // Extract email
