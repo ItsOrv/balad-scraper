@@ -186,3 +186,10 @@ function scrapeCurrentPageFromDOM() {
       }
 
       // Extract email
+      const emailEl = card.querySelector('a[href^="mailto:"]');
+      if (emailEl) {
+        business.email = emailEl.getAttribute('href')?.replace('mailto:', '') || emailEl.textContent.trim();
+      }
+
+      // Extract website
+      const websiteEl = card.querySelector('a[href^="http"]:not([href^="mailto:"]):not([href*="balad.ir"])');
