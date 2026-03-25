@@ -193,3 +193,11 @@ function scrapeCurrentPageFromDOM() {
 
       // Extract website
       const websiteEl = card.querySelector('a[href^="http"]:not([href^="mailto:"]):not([href*="balad.ir"])');
+      if (websiteEl) {
+        business.website = websiteEl.href;
+      } else {
+        // Try to get link from card
+        const linkEl = card.querySelector('a[href]');
+        if (linkEl && linkEl.href && !linkEl.href.includes('balad.ir')) {
+          business.website = linkEl.href;
+        }
