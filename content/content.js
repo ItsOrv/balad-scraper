@@ -201,3 +201,10 @@ function scrapeCurrentPageFromDOM() {
         if (linkEl && linkEl.href && !linkEl.href.includes('balad.ir')) {
           business.website = linkEl.href;
         }
+      }
+
+      // Extract category
+      const categorySelectors = [
+        '[class*="category"]',
+        '[class*="type"]',
+        '[class*="Category"]',
