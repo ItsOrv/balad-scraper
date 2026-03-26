@@ -208,3 +208,11 @@ function scrapeCurrentPageFromDOM() {
         '[class*="category"]',
         '[class*="type"]',
         '[class*="Category"]',
+        '[class*="Type"]'
+      ];
+      for (const selector of categorySelectors) {
+        const categoryEl = card.querySelector(selector);
+        if (categoryEl && categoryEl.textContent) {
+          business.category = categoryEl.textContent.trim();
+          break;
+        }
