@@ -216,3 +216,10 @@ function scrapeCurrentPageFromDOM() {
           business.category = categoryEl.textContent.trim();
           break;
         }
+      }
+
+      // Only add if at least name is found
+      if (business.name && business.name.length > 0) {
+        businesses.push(business);
+      }
+    } catch (error) {
