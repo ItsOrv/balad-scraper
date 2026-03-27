@@ -223,3 +223,11 @@ function scrapeCurrentPageFromDOM() {
         businesses.push(business);
       }
     } catch (error) {
+      console.error('Error scraping business card:', error);
+    }
+  });
+
+  return businesses;
+}
+
+// Main scraping function - tries Next.js data first, then DOM
