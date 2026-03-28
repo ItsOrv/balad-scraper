@@ -231,3 +231,10 @@ function scrapeCurrentPageFromDOM() {
 }
 
 // Main scraping function - tries Next.js data first, then DOM
+async function scrapePage() {
+  await waitForPageLoad();
+  await new Promise(resolve => setTimeout(resolve, 2000)); // Wait for React to render
+  
+  let businesses = [];
+  
+  // First, try to extract from Next.js data structure
