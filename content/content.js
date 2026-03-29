@@ -246,3 +246,10 @@ async function scrapePage() {
   
   // If no businesses found, try DOM scraping
   if (businesses.length === 0) {
+    businesses = scrapeCurrentPageFromDOM();
+    console.log(`Extracted ${businesses.length} businesses from DOM`);
+  }
+  
+  return businesses;
+}
+
