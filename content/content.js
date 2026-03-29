@@ -238,3 +238,11 @@ async function scrapePage() {
   let businesses = [];
   
   // First, try to extract from Next.js data structure
+  const nextData = extractDataFromNextJS();
+  if (nextData) {
+    businesses = extractBusinessesFromData(nextData);
+    console.log(`Extracted ${businesses.length} businesses from Next.js data`);
+  }
+  
+  // If no businesses found, try DOM scraping
+  if (businesses.length === 0) {
