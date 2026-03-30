@@ -253,3 +253,11 @@ async function scrapePage() {
   return businesses;
 }
 
+// Find and click next page button
+async function navigateToNextPage() {
+  try {
+    // Common selectors for pagination in Balad
+    const nextButtonSelectors = [
+      'a[aria-label*="بعدی"]',
+      'a[aria-label*="next"]',
+      'button[aria-label*="بعدی"]',
