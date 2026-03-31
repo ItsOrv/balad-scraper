@@ -261,3 +261,10 @@ async function navigateToNextPage() {
       'a[aria-label*="بعدی"]',
       'a[aria-label*="next"]',
       'button[aria-label*="بعدی"]',
+      'button[aria-label*="next"]',
+      '.pagination a:last-child',
+      '.pagination button:last-child',
+      '[class*="Pagination"] a:last-child',
+      '[class*="pagination"] a:last-child',
+      'a[href*="page="]',
+      'button:contains("بعدی")'
