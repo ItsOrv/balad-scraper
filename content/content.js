@@ -268,3 +268,11 @@ async function navigateToNextPage() {
       '[class*="pagination"] a:last-child',
       'a[href*="page="]',
       'button:contains("بعدی")'
+    ];
+
+    for (const selector of nextButtonSelectors) {
+      try {
+        const nextButton = document.querySelector(selector);
+        if (nextButton && !nextButton.disabled && !nextButton.classList.contains('disabled')) {
+          // Check if it's actually a next button
+          const text = nextButton.textContent || nextButton.getAttribute('aria-label') || '';
