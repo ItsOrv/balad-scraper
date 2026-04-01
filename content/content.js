@@ -276,3 +276,10 @@ async function navigateToNextPage() {
         if (nextButton && !nextButton.disabled && !nextButton.classList.contains('disabled')) {
           // Check if it's actually a next button
           const text = nextButton.textContent || nextButton.getAttribute('aria-label') || '';
+          if (text.includes('بعدی') || text.includes('next') || selector.includes('last-child')) {
+            nextButton.click();
+            // Wait for page to load after navigation
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            await waitForPageLoad();
+            return true;
+          }
