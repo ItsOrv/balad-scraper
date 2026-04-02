@@ -291,3 +291,10 @@ async function navigateToNextPage() {
 
     // Try scrolling to load more (infinite scroll)
     const scrollableContainer = document.querySelector('[class*="scrollable"]') || window;
+    if (scrollableContainer) {
+      scrollableContainer.scrollTo(0, document.body.scrollHeight);
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      return true; // Assume more content loaded
+    }
+
+    return false;
