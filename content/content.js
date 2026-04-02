@@ -283,3 +283,11 @@ async function navigateToNextPage() {
             await waitForPageLoad();
             return true;
           }
+        }
+      } catch (e) {
+        // Continue to next selector
+      }
+    }
+
+    // Try scrolling to load more (infinite scroll)
+    const scrollableContainer = document.querySelector('[class*="scrollable"]') || window;
