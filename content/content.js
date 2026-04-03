@@ -298,3 +298,11 @@ async function navigateToNextPage() {
     }
 
     return false;
+  } catch (error) {
+    console.error('Error navigating to next page:', error);
+    return false;
+  }
+}
+
+// Check if there are more pages
+function hasNextPage() {
