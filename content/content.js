@@ -306,3 +306,10 @@ async function navigateToNextPage() {
 
 // Check if there are more pages
 function hasNextPage() {
+  // Check for pagination buttons
+  const nextButtonSelectors = [
+    'a[aria-label*="بعدی"]:not(.disabled)',
+    'a[aria-label*="next"]:not(.disabled)',
+    'button[aria-label*="بعدی"]:not(.disabled)',
+    'button[aria-label*="next"]:not(.disabled)'
+  ];
