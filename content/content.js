@@ -313,3 +313,11 @@ function hasNextPage() {
     'button[aria-label*="بعدی"]:not(.disabled)',
     'button[aria-label*="next"]:not(.disabled)'
   ];
+
+  for (const selector of nextButtonSelectors) {
+    const nextButton = document.querySelector(selector);
+    if (nextButton && !nextButton.disabled) {
+      return true;
+    }
+  }
+
