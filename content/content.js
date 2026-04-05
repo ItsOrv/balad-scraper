@@ -321,3 +321,10 @@ function hasNextPage() {
     }
   }
 
+  // Check if we can scroll more
+  const canScroll = (window.innerHeight + window.scrollY) < document.body.offsetHeight - 100;
+  return canScroll;
+}
+
+// Scrape business detail page for phone and email
+async function scrapeBusinessDetail(detailUrl) {
