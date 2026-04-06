@@ -328,3 +328,11 @@ function hasNextPage() {
 
 // Scrape business detail page for phone and email
 async function scrapeBusinessDetail(detailUrl) {
+  try {
+    // Store current URL to go back
+    const currentUrl = window.location.href;
+    
+    // Navigate to detail page
+    window.location.href = detailUrl;
+    
+    // Wait for navigation to complete
