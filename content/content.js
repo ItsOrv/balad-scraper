@@ -336,3 +336,10 @@ async function scrapeBusinessDetail(detailUrl) {
     window.location.href = detailUrl;
     
     // Wait for navigation to complete
+    await new Promise(resolve => {
+      const checkInterval = setInterval(() => {
+        if (window.location.href !== currentUrl && document.readyState === 'complete') {
+          clearInterval(checkInterval);
+          setTimeout(resolve, 1000); // Additional wait
+        }
+      }, 100);
