@@ -343,3 +343,11 @@ async function scrapeBusinessDetail(detailUrl) {
           setTimeout(resolve, 1000); // Additional wait
         }
       }, 100);
+      
+      // Timeout after 10 seconds
+      setTimeout(() => {
+        clearInterval(checkInterval);
+        resolve();
+      }, 10000);
+    });
+    
