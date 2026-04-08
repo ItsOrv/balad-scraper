@@ -351,3 +351,10 @@ async function scrapeBusinessDetail(detailUrl) {
       }, 10000);
     });
     
+    // Wait for page to load
+    await waitForPageLoad();
+    await new Promise(resolve => setTimeout(resolve, 5000)); // Wait for React to render (increased to avoid 418)
+    
+    const detail = {
+      phone: '',
+      email: '',
