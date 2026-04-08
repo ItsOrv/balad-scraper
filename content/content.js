@@ -358,3 +358,11 @@ async function scrapeBusinessDetail(detailUrl) {
     const detail = {
       phone: '',
       email: '',
+      address: ''
+    };
+    
+    // Try to extract from __NEXT_DATA__
+    const nextData = extractDataFromNextJS();
+    if (nextData) {
+      const dataStr = JSON.stringify(nextData);
+      
