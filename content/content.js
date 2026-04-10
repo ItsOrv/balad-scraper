@@ -373,3 +373,11 @@ async function scrapeBusinessDetail(detailUrl) {
         /"telephone"\s*:\s*"([^"]+)"/i
       ];
       for (const pattern of phonePatterns) {
+        const match = dataStr.match(pattern);
+        if (match && match[1]) {
+          detail.phone = match[1];
+          break;
+        }
+      }
+      
+      // Look for email in data
