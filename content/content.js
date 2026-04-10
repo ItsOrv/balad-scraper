@@ -381,3 +381,10 @@ async function scrapeBusinessDetail(detailUrl) {
       }
       
       // Look for email in data
+      const emailPatterns = [
+        /"email"\s*:\s*"([^"]+)"/i,
+        /"mail"\s*:\s*"([^"]+)"/i
+      ];
+      for (const pattern of emailPatterns) {
+        const match = dataStr.match(pattern);
+        if (match && match[1]) {
