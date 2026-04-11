@@ -388,3 +388,11 @@ async function scrapeBusinessDetail(detailUrl) {
       for (const pattern of emailPatterns) {
         const match = dataStr.match(pattern);
         if (match && match[1]) {
+          detail.email = match[1];
+          break;
+        }
+      }
+    }
+    
+    // Extract from DOM (fallback)
+    if (!detail.phone) {
