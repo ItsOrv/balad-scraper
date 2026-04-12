@@ -396,3 +396,10 @@ async function scrapeBusinessDetail(detailUrl) {
     
     // Extract from DOM (fallback)
     if (!detail.phone) {
+      const phoneEl = document.querySelector('a[href^="tel:"]');
+      if (phoneEl) {
+        detail.phone = phoneEl.getAttribute('href')?.replace('tel:', '') || phoneEl.textContent.trim();
+      }
+    }
+    
+    if (!detail.email) {
