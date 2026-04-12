@@ -403,3 +403,11 @@ async function scrapeBusinessDetail(detailUrl) {
     }
     
     if (!detail.email) {
+      const emailEl = document.querySelector('a[href^="mailto:"]');
+      if (emailEl) {
+        detail.email = emailEl.getAttribute('href')?.replace('mailto:', '') || emailEl.textContent.trim();
+      }
+    }
+    
+    // Extract address from DOM
+    const addressSelectors = [
