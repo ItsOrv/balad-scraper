@@ -411,3 +411,10 @@ async function scrapeBusinessDetail(detailUrl) {
     
     // Extract address from DOM
     const addressSelectors = [
+      '[class*="address"]',
+      '[class*="Address"]',
+      '[class*="location"]',
+      '[class*="Location"]',
+      '[class*="addressText"]'
+    ];
+    for (const selector of addressSelectors) {
