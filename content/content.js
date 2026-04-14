@@ -425,3 +425,11 @@ async function scrapeBusinessDetail(detailUrl) {
       }
     }
     
+    return detail;
+  } catch (error) {
+    console.error('Error scraping business detail:', error);
+    return { phone: '', email: '', address: '' };
+  }
+}
+
+// Fetch business detail page HTML without navigation
