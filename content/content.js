@@ -418,3 +418,10 @@ async function scrapeBusinessDetail(detailUrl) {
       '[class*="addressText"]'
     ];
     for (const selector of addressSelectors) {
+      const addressEl = document.querySelector(selector);
+      if (addressEl && addressEl.textContent && addressEl.textContent.trim().length > 10) {
+        detail.address = addressEl.textContent.trim();
+        break;
+      }
+    }
+    
