@@ -433,3 +433,10 @@ async function scrapeBusinessDetail(detailUrl) {
 }
 
 // Fetch business detail page HTML without navigation
+async function fetchBusinessDetailHTML(detailUrl) {
+  try {
+    // Try fetch with proper error handling and retry
+    let lastError = null;
+    
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
