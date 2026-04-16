@@ -448,3 +448,10 @@ async function fetchBusinessDetailHTML(detailUrl) {
           },
           credentials: 'include',
           cache: 'no-cache',
+          mode: 'cors' // Explicitly set CORS mode
+        });
+        
+        if (!response.ok) {
+          // If 418 or other errors, return null to skip
+          if (response.status === 418) {
+            console.warn('HTTP 418 error for:', detailUrl);
