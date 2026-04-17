@@ -455,3 +455,11 @@ async function fetchBusinessDetailHTML(detailUrl) {
           // If 418 or other errors, return null to skip
           if (response.status === 418) {
             console.warn('HTTP 418 error for:', detailUrl);
+            return null;
+          }
+          if (response.status >= 400 && response.status < 500) {
+            // Client errors - don't retry
+            return null;
+          }
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
