@@ -470,3 +470,11 @@ async function fetchBusinessDetailHTML(detailUrl) {
         }
       } catch (error) {
         lastError = error;
+        
+        // CORS or network errors - try once more
+        if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+          console.warn(`CORS/network error (attempt ${attempt + 1}/2) for:`, detailUrl);
+          if (attempt < 1) {
+            await new Promise(resolve => setTimeout(resolve, 1000)); // Wait before retry
+            continue;
+          }
