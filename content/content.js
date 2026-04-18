@@ -463,3 +463,10 @@ async function fetchBusinessDetailHTML(detailUrl) {
           }
           throw new Error(`HTTP error! status: ${response.status}`);
         }
+        
+        const html = await response.text();
+        if (html && html.length > 100) {
+          return html; // Success
+        }
+      } catch (error) {
+        lastError = error;
