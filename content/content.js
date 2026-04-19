@@ -478,3 +478,10 @@ async function fetchBusinessDetailHTML(detailUrl) {
             await new Promise(resolve => setTimeout(resolve, 1000)); // Wait before retry
             continue;
           }
+        }
+        
+        // Other errors - return null
+        if (attempt === 1) {
+          console.error('Error fetching detail page after retries:', error);
+          return null;
+        }
