@@ -485,3 +485,11 @@ async function fetchBusinessDetailHTML(detailUrl) {
           console.error('Error fetching detail page after retries:', error);
           return null;
         }
+      }
+    }
+    
+    return null; // All attempts failed
+  } catch (error) {
+    console.error('Unexpected error fetching detail page:', error);
+    return null;
+  }
