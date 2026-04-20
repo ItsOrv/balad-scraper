@@ -493,3 +493,10 @@ async function fetchBusinessDetailHTML(detailUrl) {
     console.error('Unexpected error fetching detail page:', error);
     return null;
   }
+}
+
+// Extract contact info from HTML string
+function extractContactInfoFromHTML(html) {
+  const detail = {
+    phone: '',
+    email: '',
