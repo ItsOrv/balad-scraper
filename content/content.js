@@ -500,3 +500,11 @@ function extractContactInfoFromHTML(html) {
   const detail = {
     phone: '',
     email: '',
+    address: ''
+  };
+  
+  if (!html) return detail;
+  
+  // Create a temporary DOM parser
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
