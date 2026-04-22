@@ -508,3 +508,10 @@ function extractContactInfoFromHTML(html) {
   // Create a temporary DOM parser
   const parser = new DOMParser();
   const doc = parser.parseFromString(html, 'text/html');
+  
+  // Extract phone
+  const phoneEl = doc.querySelector('a[href^="tel:"]');
+  if (phoneEl) {
+    detail.phone = phoneEl.getAttribute('href')?.replace('tel:', '') || phoneEl.textContent.trim();
+  }
+  
