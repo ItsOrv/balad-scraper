@@ -515,3 +515,11 @@ function extractContactInfoFromHTML(html) {
     detail.phone = phoneEl.getAttribute('href')?.replace('tel:', '') || phoneEl.textContent.trim();
   }
   
+  // Extract email
+  const emailEl = doc.querySelector('a[href^="mailto:"]');
+  if (emailEl) {
+    detail.email = emailEl.getAttribute('href')?.replace('mailto:', '') || emailEl.textContent.trim();
+  }
+  
+  // Extract address
+  const addressSelectors = [
