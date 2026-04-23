@@ -523,3 +523,10 @@ function extractContactInfoFromHTML(html) {
   
   // Extract address
   const addressSelectors = [
+    '[class*="address"]',
+    '[class*="Address"]',
+    '[class*="location"]',
+    '[class*="Location"]',
+    '[class*="addressText"]'
+  ];
+  for (const selector of addressSelectors) {
