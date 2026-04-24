@@ -538,3 +538,10 @@ function extractContactInfoFromHTML(html) {
   }
   
   // Try to extract from __NEXT_DATA__ in HTML
+  const nextDataMatch = html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s);
+  if (nextDataMatch) {
+    try {
+      const nextData = JSON.parse(nextDataMatch[1]);
+      const dataStr = JSON.stringify(nextData);
+      
+      // Look for phone
