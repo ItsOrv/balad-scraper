@@ -530,3 +530,11 @@ function extractContactInfoFromHTML(html) {
     '[class*="addressText"]'
   ];
   for (const selector of addressSelectors) {
+    const addressEl = doc.querySelector(selector);
+    if (addressEl && addressEl.textContent && addressEl.textContent.trim().length > 10) {
+      detail.address = addressEl.textContent.trim();
+      break;
+    }
+  }
+  
+  // Try to extract from __NEXT_DATA__ in HTML
