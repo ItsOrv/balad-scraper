@@ -545,3 +545,11 @@ function extractContactInfoFromHTML(html) {
       const dataStr = JSON.stringify(nextData);
       
       // Look for phone
+      if (!detail.phone) {
+        const phonePatterns = [
+          /"phone"\s*:\s*"([^"]+)"/i,
+          /"tel"\s*:\s*"([^"]+)"/i,
+          /"telephone"\s*:\s*"([^"]+)"/i
+        ];
+        for (const pattern of phonePatterns) {
+          const match = dataStr.match(pattern);
