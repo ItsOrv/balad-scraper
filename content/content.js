@@ -553,3 +553,10 @@ function extractContactInfoFromHTML(html) {
         ];
         for (const pattern of phonePatterns) {
           const match = dataStr.match(pattern);
+          if (match && match[1]) {
+            detail.phone = match[1];
+            break;
+          }
+        }
+      }
+      
