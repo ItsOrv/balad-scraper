@@ -560,3 +560,11 @@ function extractContactInfoFromHTML(html) {
         }
       }
       
+      // Look for email
+      if (!detail.email) {
+        const emailPatterns = [
+          /"email"\s*:\s*"([^"]+)"/i,
+          /"mail"\s*:\s*"([^"]+)"/i
+        ];
+        for (const pattern of emailPatterns) {
+          const match = dataStr.match(pattern);
