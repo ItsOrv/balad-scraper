@@ -568,3 +568,10 @@ function extractContactInfoFromHTML(html) {
         ];
         for (const pattern of emailPatterns) {
           const match = dataStr.match(pattern);
+          if (match && match[1]) {
+            detail.email = match[1];
+            break;
+          }
+        }
+      }
+    } catch (e) {
