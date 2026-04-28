@@ -583,3 +583,10 @@ function extractContactInfoFromHTML(html) {
 }
 
 // Navigate to business detail page and extract contact info (using fetch instead of navigation)
+async function getBusinessDetailInfo(business) {
+  if (!business.detailUrl) {
+    return { phone: '', email: '', address: '' };
+  }
+  
+  try {
+    // Fetch HTML without navigating
