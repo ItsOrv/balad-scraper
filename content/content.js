@@ -575,3 +575,11 @@ function extractContactInfoFromHTML(html) {
         }
       }
     } catch (e) {
+      console.error('Error parsing __NEXT_DATA__:', e);
+    }
+  }
+  
+  return detail;
+}
+
+// Navigate to business detail page and extract contact info (using fetch instead of navigation)
