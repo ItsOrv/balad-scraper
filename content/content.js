@@ -590,3 +590,11 @@ async function getBusinessDetailInfo(business) {
   
   try {
     // Fetch HTML without navigating
+    const html = await fetchBusinessDetailHTML(business.detailUrl);
+    
+    if (!html) {
+      return { phone: '', email: '', address: '' };
+    }
+    
+    // Extract contact info from HTML
+    const detailInfo = extractContactInfoFromHTML(html);
