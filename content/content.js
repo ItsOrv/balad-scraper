@@ -598,3 +598,10 @@ async function getBusinessDetailInfo(business) {
     
     // Extract contact info from HTML
     const detailInfo = extractContactInfoFromHTML(html);
+    
+    return detailInfo;
+  } catch (error) {
+    console.error('Error getting business detail:', error);
+    return { phone: '', email: '', address: '' };
+  }
+}
