@@ -605,3 +605,11 @@ async function getBusinessDetailInfo(business) {
     return { phone: '', email: '', address: '' };
   }
 }
+
+// Download CSV helper - uses blob URL in page context (most reliable)
+function downloadCSV(csvContent, filename) {
+  const startTime = Date.now();
+  const runId = 'content-' + Date.now();
+  console.log('[CONTENT-DOWNLOAD] Starting content script download...', runId);
+  
+  // #region agent log
