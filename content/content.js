@@ -613,3 +613,10 @@ function downloadCSV(csvContent, filename) {
   console.log('[CONTENT-DOWNLOAD] Starting content script download...', runId);
   
   // #region agent log
+  try {
+    fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:610',message:'downloadCSV function entered',data:{runId:runId,csvSize:csvContent?.length||0},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW1'})}).catch(e=>console.warn('Log fetch failed:',e));
+  } catch(e) {}
+  // #endregion
+  
+  try {
+    const csvSize = csvContent ? csvContent.length : 0;
