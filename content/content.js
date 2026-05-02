@@ -628,3 +628,10 @@ function downloadCSV(csvContent, filename) {
     
     // #region agent log
     try {
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:625',message:'Before blob creation',data:{runId:runId,csvSize:csvSize},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW2'})}).catch(e=>console.warn('Log fetch failed:',e));
+    } catch(e) {}
+    // #endregion
+    
+    if (!csvContent) {
+      console.error('[CONTENT-DOWNLOAD] ❌ No CSV content provided');
+      throw new Error('No CSV content provided');
