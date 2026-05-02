@@ -620,3 +620,11 @@ function downloadCSV(csvContent, filename) {
   
   try {
     const csvSize = csvContent ? csvContent.length : 0;
+    console.log('[CONTENT-DOWNLOAD] Received:', {
+      csvSize: csvSize,
+      csvSizeKB: (csvSize / 1024).toFixed(2) + ' KB',
+      filename: filename
+    });
+    
+    // #region agent log
+    try {
