@@ -635,3 +635,11 @@ function downloadCSV(csvContent, filename) {
     if (!csvContent) {
       console.error('[CONTENT-DOWNLOAD] ❌ No CSV content provided');
       throw new Error('No CSV content provided');
+    }
+    
+    // Create blob in page context
+    console.log('[CONTENT-DOWNLOAD] Step 1: Creating blob...');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    console.log('[CONTENT-DOWNLOAD] Blob created:', { 
+      size: blob.size, 
+      type: blob.type 
