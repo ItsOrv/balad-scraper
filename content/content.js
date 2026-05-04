@@ -650,3 +650,11 @@ function downloadCSV(csvContent, filename) {
       fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:638',message:'Blob created',data:{runId:runId,blobSize:blob.size},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW3'})}).catch(e=>console.warn('Log fetch failed:',e));
     } catch(e) {}
     // #endregion
+    
+    const url = URL.createObjectURL(blob);
+    console.log('[CONTENT-DOWNLOAD] Blob URL created:', url);
+    
+    // #region agent log
+    try {
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:643',message:'Blob URL created',data:{runId:runId,url:url.substring(0,50)},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW4'})}).catch(e=>console.warn('Log fetch failed:',e));
+    } catch(e) {}
