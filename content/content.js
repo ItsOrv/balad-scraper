@@ -673,3 +673,10 @@ function downloadCSV(csvContent, filename) {
     
     // #region agent log
     try {
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:653',message:'Link created, before appendChild',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW5'})}).catch(e=>console.warn('Log fetch failed:',e));
+    } catch(e) {}
+    // #endregion
+    
+    // Append to body
+    console.log('[CONTENT-DOWNLOAD] Step 3: Appending link to body...');
+    document.body.appendChild(link);
