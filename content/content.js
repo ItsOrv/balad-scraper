@@ -665,3 +665,11 @@ function downloadCSV(csvContent, filename) {
     const link = document.createElement('a');
     link.href = url;
     link.download = filename;
+    link.style.display = 'none';
+    console.log('[CONTENT-DOWNLOAD] Link created:', { 
+      href: link.href, 
+      download: link.download 
+    });
+    
+    // #region agent log
+    try {
