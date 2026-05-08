@@ -688,3 +688,10 @@ function downloadCSV(csvContent, filename) {
     } catch(e) {}
     // #endregion
     
+    // Trigger download with error handling
+    console.log('[CONTENT-DOWNLOAD] Step 4: Clicking link...');
+    
+    // Use requestAnimationFrame to ensure DOM is ready
+    requestAnimationFrame(() => {
+      try {
+        link.click();
