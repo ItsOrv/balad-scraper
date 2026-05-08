@@ -695,3 +695,11 @@ function downloadCSV(csvContent, filename) {
     requestAnimationFrame(() => {
       try {
         link.click();
+        console.log('[CONTENT-DOWNLOAD] ✅ Link clicked successfully');
+        
+        // #region agent log
+        try {
+          fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:669',message:'Link clicked successfully',data:{runId:runId,elapsed:Date.now()-startTime},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW7'})}).catch(e=>console.warn('Log fetch failed:',e));
+        } catch(e) {}
+        // #endregion
+        
