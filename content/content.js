@@ -703,3 +703,10 @@ function downloadCSV(csvContent, filename) {
         } catch(e) {}
         // #endregion
         
+        // Remove link from DOM immediately after click to prevent memory issues
+        // But keep blob URL alive for download
+        setTimeout(() => {
+          try {
+            if (document.body.contains(link)) {
+              document.body.removeChild(link);
+              console.log('[CONTENT-DOWNLOAD] Link removed from DOM');
