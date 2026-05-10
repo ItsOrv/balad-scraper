@@ -718,3 +718,10 @@ function downloadCSV(csvContent, filename) {
         
         // Revoke blob URL after download starts (with delay)
         setTimeout(() => {
+          try {
+            URL.revokeObjectURL(url);
+            console.log('[CONTENT-DOWNLOAD] Blob URL revoked');
+            
+            // #region agent log
+            try {
+              fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:690',message:'Blob URL revoked (1s after click)',data:{runId:runId,elapsed:Date.now()-startTime},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW8'})}).catch(e=>console.warn('Log fetch failed:',e));
