@@ -710,3 +710,11 @@ function downloadCSV(csvContent, filename) {
             if (document.body.contains(link)) {
               document.body.removeChild(link);
               console.log('[CONTENT-DOWNLOAD] Link removed from DOM');
+            }
+          } catch (e) {
+            console.warn('[CONTENT-DOWNLOAD] Error removing link:', e);
+          }
+        }, 100);
+        
+        // Revoke blob URL after download starts (with delay)
+        setTimeout(() => {
