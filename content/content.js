@@ -725,3 +725,11 @@ function downloadCSV(csvContent, filename) {
             // #region agent log
             try {
               fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:690',message:'Blob URL revoked (1s after click)',data:{runId:runId,elapsed:Date.now()-startTime},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW8'})}).catch(e=>console.warn('Log fetch failed:',e));
+            } catch(e) {}
+            // #endregion
+          } catch (e) {
+            console.warn('[CONTENT-DOWNLOAD] Error revoking blob URL:', e);
+          }
+        }, 1000); // 1 second delay - enough for download to start
+        
+        // Monitor for crash after click
