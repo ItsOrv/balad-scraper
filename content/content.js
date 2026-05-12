@@ -740,3 +740,11 @@ function downloadCSV(csvContent, filename) {
           } catch(e) {}
           // #endregion
         }, 3000);
+      } catch (e) {
+        console.error('[CONTENT-DOWNLOAD] ❌ Error clicking link:', e);
+        throw e;
+      }
+    });
+  } catch (error) {
+    const elapsed = Date.now() - startTime;
+    console.error('[CONTENT-DOWNLOAD] ❌ Exception caught after', elapsed + 'ms:', {
