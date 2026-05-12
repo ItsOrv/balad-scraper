@@ -733,3 +733,10 @@ function downloadCSV(csvContent, filename) {
         }, 1000); // 1 second delay - enough for download to start
         
         // Monitor for crash after click
+        setTimeout(() => {
+          // #region agent log
+          try {
+            fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:700',message:'Post-click check (3s after)',data:{runId:runId,elapsed:Date.now()-startTime},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW9'})}).catch(e=>console.warn('Log fetch failed:',e));
+          } catch(e) {}
+          // #endregion
+        }, 3000);
