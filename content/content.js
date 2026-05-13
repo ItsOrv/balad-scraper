@@ -748,3 +748,10 @@ function downloadCSV(csvContent, filename) {
   } catch (error) {
     const elapsed = Date.now() - startTime;
     console.error('[CONTENT-DOWNLOAD] ❌ Exception caught after', elapsed + 'ms:', {
+      error: error.message,
+      stack: error.stack,
+      name: error.name
+    });
+    
+    // #region agent log
+    try {
