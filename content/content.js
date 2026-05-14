@@ -755,3 +755,11 @@ function downloadCSV(csvContent, filename) {
     
     // #region agent log
     try {
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:690',message:'Exception in downloadCSV',data:{runId:runId,error:error.message,elapsed:elapsed},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'NEW9'})}).catch(e=>console.warn('Log fetch failed:',e));
+    } catch(e) {}
+    // #endregion
+    
+    throw error;
+  }
+}
+
