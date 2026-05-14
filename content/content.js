@@ -763,3 +763,10 @@ function downloadCSV(csvContent, filename) {
   }
 }
 
+// Listen for messages from background script
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === 'scrape-page') {
+    scrapePage().then(businesses => {
+      sendResponse({ success: true, businesses: businesses });
+    }).catch(error => {
+      sendResponse({ success: false, error: error.message });
