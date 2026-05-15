@@ -770,3 +770,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ success: true, businesses: businesses });
     }).catch(error => {
       sendResponse({ success: false, error: error.message });
+    });
+    return true; // Keep channel open for async response
+  } else if (message.type === 'scrape-detail') {
+    // Scrape detail page for a specific business
+    // Use a timeout to ensure response is sent even if there's an error
+    const timeout = setTimeout(() => {
+      sendResponse({ success: false, detail: { phone: '', email: '', address: '' }, error: 'Timeout' });
+    }, 15000); // 15 second timeout
