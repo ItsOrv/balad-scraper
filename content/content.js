@@ -778,3 +778,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const timeout = setTimeout(() => {
       sendResponse({ success: false, detail: { phone: '', email: '', address: '' }, error: 'Timeout' });
     }, 15000); // 15 second timeout
+    
+    getBusinessDetailInfo(message.business).then(detailInfo => {
+      clearTimeout(timeout);
+      sendResponse({ success: true, detail: detailInfo });
+    }).catch(error => {
+      clearTimeout(timeout);
+      console.error('Error in getBusinessDetailInfo:', error);
