@@ -785,3 +785,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }).catch(error => {
       clearTimeout(timeout);
       console.error('Error in getBusinessDetailInfo:', error);
+      sendResponse({ success: false, detail: { phone: '', email: '', address: '' }, error: error.message });
+    });
+    return true; // Keep channel open for async response
+  } else if (message.type === 'navigate-next') {
+    navigateToNextPage().then(hasNext => {
+      sendResponse({ success: true, hasNext: hasNext });
+    }).catch(error => {
+      sendResponse({ success: false, error: error.message });
