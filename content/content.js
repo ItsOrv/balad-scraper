@@ -793,3 +793,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ success: true, hasNext: hasNext });
     }).catch(error => {
       sendResponse({ success: false, error: error.message });
+    });
+    return true;
+  } else if (message.type === 'check-next-page') {
+    const hasNext = hasNextPage();
+    sendResponse({ success: true, hasNext: hasNext });
+    return true;
+  } else if (message.type === 'download-csv') {
