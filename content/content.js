@@ -800,3 +800,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     sendResponse({ success: true, hasNext: hasNext });
     return true;
   } else if (message.type === 'download-csv') {
+    downloadCSV(message.csvContent, message.filename);
+    sendResponse({ success: true });
+    return true;
+  } else if (message.type === 'download-csv-file') {
+    // Download CSV file from content script (primary method - most reliable)
+    const runId = 'run-' + Date.now();
+    console.log('[CONTENT] Received download-csv-file message:', {
+      hasContent: !!message.csvContent,
