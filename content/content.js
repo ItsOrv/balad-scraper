@@ -815,3 +815,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     // #region agent log
     fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:686',message:'Content script download handler entered',data:{hasContent:!!message.csvContent,contentSize:message.csvContent?.length||0,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'FIX4'})}).catch(()=>{});
     // #endregion
+    
+    try {
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:692',message:'Before downloadCSV call',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'FIX5'})}).catch(()=>{});
+      // #endregion
+      
+      downloadCSV(message.csvContent, message.filename);
+      console.log('[CONTENT] ✅ Download completed successfully');
