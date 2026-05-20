@@ -830,3 +830,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       
       sendResponse({ success: true });
       
+      // Monitor for crash after download
+      setTimeout(() => {
+        // #region agent log
+        fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:704',message:'Post-download check (3s after)',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'FIX7'})}).catch(()=>{});
+        // #endregion
+      }, 3000);
+    } catch (error) {
+      console.error('[CONTENT] ❌ Error downloading CSV:', {
