@@ -823,3 +823,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       
       downloadCSV(message.csvContent, message.filename);
       console.log('[CONTENT] ✅ Download completed successfully');
+      
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'content.js:697',message:'downloadCSV completed, sending response',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'FIX6'})}).catch(()=>{});
+      // #endregion
+      
+      sendResponse({ success: true });
+      
