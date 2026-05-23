@@ -6,3 +6,11 @@ let scrapingState = {
   count: 0,
   filters: null
 };
+
+// Load filters utility (inline since we can't import in service worker)
+function applyFilters(business, filters) {
+  if (!filters || Object.keys(filters).length === 0) {
+    return true;
+  }
+
+  if (filters.businessName && filters.businessName.trim() !== '') {
