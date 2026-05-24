@@ -14,3 +14,10 @@ function applyFilters(business, filters) {
   }
 
   if (filters.businessName && filters.businessName.trim() !== '') {
+    const name = (business.name || '').toLowerCase();
+    const searchTerm = filters.businessName.toLowerCase();
+    if (!name.includes(searchTerm)) {
+      return false;
+    }
+  }
+
