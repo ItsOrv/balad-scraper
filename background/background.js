@@ -21,3 +21,11 @@ function applyFilters(business, filters) {
     }
   }
 
+  if (filters.hasEmail) {
+    if (!business.email || business.email.trim() === '') {
+      return false;
+    }
+  }
+
+  if (filters.hasWebsite) {
+    if (!business.website || business.website.trim() === '') {
