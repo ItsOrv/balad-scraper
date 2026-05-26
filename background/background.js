@@ -36,3 +36,11 @@ function applyFilters(business, filters) {
   if (filters.category && filters.category.trim() !== '') {
     const category = (business.category || '').toLowerCase();
     const searchTerm = filters.category.toLowerCase();
+    if (!category.includes(searchTerm)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
