@@ -44,3 +44,10 @@ function applyFilters(business, filters) {
   return true;
 }
 
+// CSV export function
+function exportToCSV(businesses) {
+  if (!businesses || businesses.length === 0) {
+    return '';
+  }
+
+  const headers = [
