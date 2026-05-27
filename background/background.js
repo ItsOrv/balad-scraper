@@ -51,3 +51,11 @@ function exportToCSV(businesses) {
   }
 
   const headers = [
+    'نام کسب‌وکار',
+    'آدرس',
+    'شماره تلفن',
+    'ایمیل',
+    'وب‌سایت',
+    'دسته‌بندی'
+  ];
+
