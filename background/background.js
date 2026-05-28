@@ -66,3 +66,11 @@ function exportToCSV(businesses) {
     const str = String(field);
     if (str.includes(',') || str.includes('"') || str.includes('\n')) {
       return '"' + str.replace(/"/g, '""') + '"';
+    }
+    return str;
+  };
+
+  const rows = businesses.map(business => {
+    return [
+      escapeCSV(business.name || ''),
+      escapeCSV(business.address || ''),
