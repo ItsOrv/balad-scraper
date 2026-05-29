@@ -74,3 +74,10 @@ function exportToCSV(businesses) {
     return [
       escapeCSV(business.name || ''),
       escapeCSV(business.address || ''),
+      escapeCSV(business.phone || ''),
+      escapeCSV(business.email || ''),
+      escapeCSV(business.website || ''),
+      escapeCSV(business.category || '')
+    ];
+  });
+
