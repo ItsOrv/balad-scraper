@@ -89,3 +89,10 @@ function exportToCSV(businesses) {
   const BOM = '\uFEFF';
   return BOM + csvContent;
 }
+
+// Main scraping loop
+async function startScraping(tabId, filters, scrapeDetails = true) {
+  scrapingState.isScraping = true;
+  scrapingState.shouldStop = false;
+  scrapingState.count = 0;
+  scrapingState.filters = filters;
