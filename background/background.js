@@ -96,3 +96,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
   scrapingState.shouldStop = false;
   scrapingState.count = 0;
   scrapingState.filters = filters;
+  scrapingState.scrapeDetails = scrapeDetails;
+
+  let allBusinesses = [];
+  let pageCount = 0;
+  const maxPages = 1000; // Safety limit
+
+  try {
+    // Save initial state
