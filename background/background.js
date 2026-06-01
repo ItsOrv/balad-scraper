@@ -104,3 +104,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
 
   try {
     // Save initial state
+    await chrome.storage.local.set({ scrapingState });
+
+    while (scrapingState.isScraping && !scrapingState.shouldStop && pageCount < maxPages) {
+      // Scrape current page
+      const scrapeResult = await chrome.tabs.sendMessage(tabId, { type: 'scrape-page' });
+      
+      if (!scrapeResult || !scrapeResult.success) {
