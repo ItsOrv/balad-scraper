@@ -111,3 +111,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
       const scrapeResult = await chrome.tabs.sendMessage(tabId, { type: 'scrape-page' });
       
       if (!scrapeResult || !scrapeResult.success) {
+        throw new Error(scrapeResult?.error || 'Failed to scrape page');
+      }
+
+      const businesses = scrapeResult.businesses || [];
+
+      // Apply filters
+      let filteredBusinesses = businesses.filter(business => 
+        applyFilters(business, filters)
