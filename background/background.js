@@ -119,3 +119,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
       // Apply filters
       let filteredBusinesses = businesses.filter(business => 
         applyFilters(business, filters)
+      );
+
+      // Enrich businesses with detail page data (phone, email, full address)
+      // Only if detailUrl is available and scrapeDetails is enabled
+      if (scrapingState.scrapeDetails) {
+        for (let i = 0; i < filteredBusinesses.length; i++) {
+          const business = filteredBusinesses[i];
