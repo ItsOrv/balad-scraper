@@ -126,3 +126,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
       if (scrapingState.scrapeDetails) {
         for (let i = 0; i < filteredBusinesses.length; i++) {
           const business = filteredBusinesses[i];
+          if (business.detailUrl && !scrapingState.shouldStop) {
+            try {
+              // Use executeScript to run fetch in page context (avoids CORS)
+              let detailResult = null;
+              
+              try {
+                // Check if tab still exists and is accessible
+                const tab = await chrome.tabs.get(tabId);
