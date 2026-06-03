@@ -134,3 +134,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
               try {
                 // Check if tab still exists and is accessible
                 const tab = await chrome.tabs.get(tabId);
+                if (!tab || !tab.url || !tab.url.includes('balad.ir')) {
+                  console.warn('Tab is not accessible, skipping detail');
+                  continue;
+                }
+                
+                // Execute fetch in page context using executeScript
+                const results = await chrome.scripting.executeScript({
