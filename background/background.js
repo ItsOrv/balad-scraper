@@ -141,3 +141,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                 
                 // Execute fetch in page context using executeScript
                 const results = await chrome.scripting.executeScript({
+                  target: { tabId: tabId },
+                  func: async (detailUrl) => {
+                    try {
+                      const response = await fetch(detailUrl, {
+                        method: 'GET',
+                        headers: {
+                          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                          'Accept-Language': 'fa,en-US;q=0.9,en;q=0.8',
