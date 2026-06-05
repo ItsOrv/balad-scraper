@@ -149,3 +149,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                         headers: {
                           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
                           'Accept-Language': 'fa,en-US;q=0.9,en;q=0.8',
+                        },
+                        credentials: 'include',
+                        cache: 'no-cache'
+                      });
+                      
+                      if (!response.ok) {
+                        if (response.status === 418) {
