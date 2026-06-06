@@ -156,3 +156,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                       
                       if (!response.ok) {
                         if (response.status === 418) {
+                          return { error: 'HTTP 418' };
+                        }
+                        return { error: `HTTP ${response.status}` };
+                      }
+                      
+                      const html = await response.text();
+                      
+                      // Extract contact info from HTML
