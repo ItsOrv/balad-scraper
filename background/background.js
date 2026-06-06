@@ -164,3 +164,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                       const html = await response.text();
                       
                       // Extract contact info from HTML
+                      const detail = { phone: '', email: '', address: '' };
+                      
+                      // Parse HTML
+                      const parser = new DOMParser();
+                      const doc = parser.parseFromString(html, 'text/html');
+                      
+                      // Extract phone
