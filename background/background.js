@@ -171,3 +171,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                       const doc = parser.parseFromString(html, 'text/html');
                       
                       // Extract phone
+                      const phoneEl = doc.querySelector('a[href^="tel:"]');
+                      if (phoneEl) {
+                        detail.phone = phoneEl.getAttribute('href')?.replace('tel:', '') || phoneEl.textContent.trim();
+                      }
+                      
+                      // Extract email
+                      const emailEl = doc.querySelector('a[href^="mailto:"]');
+                      if (emailEl) {
