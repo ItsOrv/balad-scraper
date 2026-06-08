@@ -186,3 +186,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                       const addressSelectors = [
                         '[class*="address"]',
                         '[class*="Address"]',
+                        '[class*="location"]',
+                        '[class*="Location"]'
+                      ];
+                      for (const selector of addressSelectors) {
+                        const addressEl = doc.querySelector(selector);
+                        if (addressEl && addressEl.textContent && addressEl.textContent.trim().length > 10) {
+                          detail.address = addressEl.textContent.trim();
+                          break;
