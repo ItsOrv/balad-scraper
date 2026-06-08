@@ -179,3 +179,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                       // Extract email
                       const emailEl = doc.querySelector('a[href^="mailto:"]');
                       if (emailEl) {
+                        detail.email = emailEl.getAttribute('href')?.replace('mailto:', '') || emailEl.textContent.trim();
+                      }
+                      
+                      // Extract address
+                      const addressSelectors = [
+                        '[class*="address"]',
+                        '[class*="Address"]',
