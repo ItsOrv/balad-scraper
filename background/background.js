@@ -194,3 +194,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                         if (addressEl && addressEl.textContent && addressEl.textContent.trim().length > 10) {
                           detail.address = addressEl.textContent.trim();
                           break;
+                        }
+                      }
+                      
+                      // Try to extract from __NEXT_DATA__
+                      const nextDataMatch = html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s);
+                      if (nextDataMatch) {
+                        try {
