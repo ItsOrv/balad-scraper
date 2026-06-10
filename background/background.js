@@ -209,3 +209,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                             const phoneMatch = dataStr.match(/"phone"\s*:\s*"([^"]+)"/i) ||
                                               dataStr.match(/"tel"\s*:\s*"([^"]+)"/i);
                             if (phoneMatch) {
+                              detail.phone = phoneMatch[1];
+                            }
+                          }
+                          
+                          // Look for email
+                          if (!detail.email) {
+                            const emailMatch = dataStr.match(/"email"\s*:\s*"([^"]+)"/i);
