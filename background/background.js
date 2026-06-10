@@ -201,3 +201,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                       const nextDataMatch = html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s);
                       if (nextDataMatch) {
                         try {
+                          const nextData = JSON.parse(nextDataMatch[1]);
+                          const dataStr = JSON.stringify(nextData);
+                          
+                          // Look for phone
+                          if (!detail.phone) {
+                            const phoneMatch = dataStr.match(/"phone"\s*:\s*"([^"]+)"/i) ||
+                                              dataStr.match(/"tel"\s*:\s*"([^"]+)"/i);
+                            if (phoneMatch) {
