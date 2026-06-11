@@ -216,3 +216,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                           // Look for email
                           if (!detail.email) {
                             const emailMatch = dataStr.match(/"email"\s*:\s*"([^"]+)"/i);
+                            if (emailMatch) {
+                              detail.email = emailMatch[1];
+                            }
+                          }
+                        } catch (e) {
+                          // Ignore parse errors
+                        }
+                      }
