@@ -224,3 +224,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                           // Ignore parse errors
                         }
                       }
+                      
+                      return { success: true, detail: detail };
+                    } catch (error) {
+                      return { error: error.message };
+                    }
+                  },
+                  args: [business.detailUrl]
