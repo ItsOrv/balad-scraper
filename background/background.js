@@ -231,3 +231,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                     }
                   },
                   args: [business.detailUrl]
+                });
+                
+                if (results && results[0] && results[0].result) {
+                  detailResult = results[0].result;
+                }
+              } catch (error) {
+                console.warn('Error executing script for detail:', error.message);
+                // Continue with next business
