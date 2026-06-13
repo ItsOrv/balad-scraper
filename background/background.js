@@ -239,3 +239,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
               } catch (error) {
                 console.warn('Error executing script for detail:', error.message);
                 // Continue with next business
+              }
+              
+              if (detailResult && detailResult.success && detailResult.detail) {
+                // Update business with detail info
+                if (detailResult.detail.phone) {
+                  business.phone = detailResult.detail.phone;
+                }
