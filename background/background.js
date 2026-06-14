@@ -246,3 +246,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                 if (detailResult.detail.phone) {
                   business.phone = detailResult.detail.phone;
                 }
+                if (detailResult.detail.email) {
+                  business.email = detailResult.detail.email;
+                }
+                if (detailResult.detail.address && detailResult.detail.address.length > 10) {
+                  business.address = detailResult.detail.address;
+                }
+              }
+              
