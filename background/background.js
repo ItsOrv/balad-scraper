@@ -254,3 +254,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
                 }
               }
               
+              // Rate limiting between detail page requests (increased to avoid 418 error)
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            } catch (error) {
+              console.error('Error scraping detail for business:', business.name, error);
+              // Continue with next business even if detail scraping fails
+            }
+          }
