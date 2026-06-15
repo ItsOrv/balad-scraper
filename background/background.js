@@ -261,3 +261,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
               // Continue with next business even if detail scraping fails
             }
           }
+        }
+      }
+
+      // Add to collection
+      allBusinesses = allBusinesses.concat(filteredBusinesses);
+      scrapingState.count = allBusinesses.length;
+
+      // Update progress
