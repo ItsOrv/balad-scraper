@@ -269,3 +269,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
       scrapingState.count = allBusinesses.length;
 
       // Update progress
+      await chrome.storage.local.set({ scrapingState });
+      chrome.runtime.sendMessage({
+        type: 'scraping-progress',
+        count: scrapingState.count
+      }).catch(() => {}); // Ignore errors if popup is closed
+
+      // Check if there's a next page
