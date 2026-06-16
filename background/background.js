@@ -276,3 +276,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
       }).catch(() => {}); // Ignore errors if popup is closed
 
       // Check if there's a next page
+      const nextCheck = await chrome.tabs.sendMessage(tabId, { type: 'check-next-page' });
+      
+      if (!nextCheck || !nextCheck.hasNext) {
+        break; // No more pages
+      }
+
+      // Navigate to next page
+      const navResult = await chrome.tabs.sendMessage(tabId, { type: 'navigate-next' });
