@@ -284,3 +284,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
 
       // Navigate to next page
       const navResult = await chrome.tabs.sendMessage(tabId, { type: 'navigate-next' });
+      
+      if (!navResult || !navResult.success || !navResult.hasNext) {
+        break; // Failed to navigate or no more pages
+      }
+
+      pageCount++;
+      
