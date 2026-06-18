@@ -299,3 +299,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
     await chrome.storage.local.set({ 
       scrapedData: allBusinesses,
       scrapingState: { ...scrapingState, isScraping: false }
+    });
+
+    scrapingState.isScraping = false;
+
+    // Notify completion
+    chrome.runtime.sendMessage({
+      type: 'scraping-complete',
