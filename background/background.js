@@ -291,3 +291,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
 
       pageCount++;
       
+      // Rate limiting - wait between pages (increased to avoid 418 error)
+      await new Promise(resolve => setTimeout(resolve, 4000));
+    }
+
+    // Save final data
+    await chrome.storage.local.set({ 
+      scrapedData: allBusinesses,
+      scrapingState: { ...scrapingState, isScraping: false }
