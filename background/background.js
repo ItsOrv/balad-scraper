@@ -306,3 +306,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
     // Notify completion
     chrome.runtime.sendMessage({
       type: 'scraping-complete',
+      count: allBusinesses.length
+    }).catch(() => {});
+
+  } catch (error) {
+    scrapingState.isScraping = false;
+    await chrome.storage.local.set({ scrapingState });
+    
+    chrome.runtime.sendMessage({
