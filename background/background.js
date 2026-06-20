@@ -314,3 +314,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
     await chrome.storage.local.set({ scrapingState });
     
     chrome.runtime.sendMessage({
+      type: 'scraping-error',
+      error: error.message
+    }).catch(() => {});
+
+    // Save what we have so far
+    if (allBusinesses.length > 0) {
+      await chrome.storage.local.set({ scrapedData: allBusinesses });
+    }
