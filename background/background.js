@@ -322,3 +322,10 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
     if (allBusinesses.length > 0) {
       await chrome.storage.local.set({ scrapedData: allBusinesses });
     }
+  }
+}
+
+// Stop scraping
+function stopScraping() {
+  scrapingState.shouldStop = true;
+  scrapingState.isScraping = false;
