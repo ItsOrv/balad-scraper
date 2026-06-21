@@ -329,3 +329,11 @@ async function startScraping(tabId, filters, scrapeDetails = true) {
 function stopScraping() {
   scrapingState.shouldStop = true;
   scrapingState.isScraping = false;
+  chrome.storage.local.set({ scrapingState });
+  
+  chrome.runtime.sendMessage({
+    type: 'scraping-stopped'
+  }).catch(() => {});
+}
+
+// Fetch business detail page HTML
