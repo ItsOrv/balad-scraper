@@ -337,3 +337,10 @@ function stopScraping() {
 }
 
 // Fetch business detail page HTML
+async function fetchBusinessDetailHTML(detailUrl) {
+  try {
+    // Use chrome.tabs.create to fetch the page
+    // Or use fetch from background (may have CORS issues)
+    // Best approach: use chrome.tabs.executeScript to fetch in content context
+    
+    // Try fetch first (may work if same origin)
