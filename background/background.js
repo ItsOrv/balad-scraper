@@ -344,3 +344,11 @@ async function fetchBusinessDetailHTML(detailUrl) {
     // Best approach: use chrome.tabs.executeScript to fetch in content context
     
     // Try fetch first (may work if same origin)
+    try {
+      const response = await fetch(detailUrl, {
+        method: 'GET',
+        headers: {
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'fa,en-US;q=0.9,en;q=0.8',
+        },
+        credentials: 'include'
