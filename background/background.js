@@ -352,3 +352,10 @@ async function fetchBusinessDetailHTML(detailUrl) {
           'Accept-Language': 'fa,en-US;q=0.9,en;q=0.8',
         },
         credentials: 'include'
+      });
+      
+      if (response.ok) {
+        const html = await response.text();
+        return html;
+      }
+    } catch (fetchError) {
