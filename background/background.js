@@ -367,3 +367,10 @@ async function fetchBusinessDetailHTML(detailUrl) {
   } catch (error) {
     console.error('Error fetching detail page:', error);
     return null;
+  }
+}
+
+// Download CSV
+async function downloadCSV() {
+  try {
+    const result = await chrome.storage.local.get(['scrapedData']);
