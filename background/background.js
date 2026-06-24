@@ -359,3 +359,11 @@ async function fetchBusinessDetailHTML(detailUrl) {
         return html;
       }
     } catch (fetchError) {
+      console.log('Fetch failed, trying alternative method:', fetchError);
+    }
+    
+    // Alternative: return null and let content script handle it
+    return null;
+  } catch (error) {
+    console.error('Error fetching detail page:', error);
+    return null;
