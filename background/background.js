@@ -374,3 +374,11 @@ async function fetchBusinessDetailHTML(detailUrl) {
 async function downloadCSV() {
   try {
     const result = await chrome.storage.local.get(['scrapedData']);
+    const businesses = result.scrapedData || [];
+
+    if (businesses.length === 0) {
+      throw new Error('هیچ داده‌ای برای دانلود وجود ندارد');
+    }
+
+    const csvContent = exportToCSV(businesses);
+    const filename = `balad-scraped-data-${Date.now()}.csv`;
