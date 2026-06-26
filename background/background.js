@@ -382,3 +382,10 @@ async function downloadCSV() {
 
     const csvContent = exportToCSV(businesses);
     const filename = `balad-scraped-data-${Date.now()}.csv`;
+    
+    // Convert to data URL (works in service worker)
+    const dataUrl = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
+    
+    // Use chrome.downloads API
+    return new Promise((resolve, reject) => {
+      chrome.downloads.download({
