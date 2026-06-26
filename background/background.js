@@ -389,3 +389,11 @@ async function downloadCSV() {
     // Use chrome.downloads API
     return new Promise((resolve, reject) => {
       chrome.downloads.download({
+        url: dataUrl,
+        filename: filename,
+        saveAs: true
+      }, (downloadId) => {
+        if (chrome.runtime.lastError) {
+          console.error('Download error:', chrome.runtime.lastError);
+          reject(new Error(chrome.runtime.lastError.message));
+        } else {
