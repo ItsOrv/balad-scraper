@@ -397,3 +397,10 @@ async function downloadCSV() {
           console.error('Download error:', chrome.runtime.lastError);
           reject(new Error(chrome.runtime.lastError.message));
         } else {
+          resolve({ success: true, downloadId: downloadId });
+        }
+      });
+    });
+  } catch (error) {
+    console.error('Error in downloadCSV:', error);
+    throw error;
