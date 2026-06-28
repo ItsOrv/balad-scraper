@@ -404,3 +404,11 @@ async function downloadCSV() {
   } catch (error) {
     console.error('Error in downloadCSV:', error);
     throw error;
+  }
+}
+
+// Listen for messages
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.type === 'start-scraping') {
+    const { location, filters, scrapeDetails = true, tabId } = message;
+    startScraping(tabId, filters, scrapeDetails).catch(error => {
