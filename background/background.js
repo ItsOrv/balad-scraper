@@ -412,3 +412,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'start-scraping') {
     const { location, filters, scrapeDetails = true, tabId } = message;
     startScraping(tabId, filters, scrapeDetails).catch(error => {
+      chrome.runtime.sendMessage({
+        type: 'scraping-error',
+        error: error.message
+      }).catch(() => {});
+    });
+    sendResponse({ success: true });
+  } else if (message.type === 'stop-scraping') {
