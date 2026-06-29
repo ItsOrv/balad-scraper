@@ -419,3 +419,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     });
     sendResponse({ success: true });
   } else if (message.type === 'stop-scraping') {
+    stopScraping();
+    sendResponse({ success: true });
+  } else if (message.type === 'download-csv') {
+    downloadCSV().then((result) => {
+      sendResponse({ success: true, ...result });
+    }).catch(error => {
+      console.error('Download CSV error:', error);
+      sendResponse({ success: false, error: error.message });
