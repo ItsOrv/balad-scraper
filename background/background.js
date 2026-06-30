@@ -434,3 +434,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     try {
       chrome.downloads.download({
         url: message.blobUrl,
+        filename: message.filename,
+        saveAs: true
+      }, (downloadId) => {
+        if (chrome.runtime.lastError) {
+          console.error('Download error:', chrome.runtime.lastError);
+          sendResponse({ success: false, error: chrome.runtime.lastError.message });
+        } else {
+          sendResponse({ success: true, downloadId: downloadId });
