@@ -427,3 +427,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }).catch(error => {
       console.error('Download CSV error:', error);
       sendResponse({ success: false, error: error.message });
+    });
+    return true; // Keep channel open for async response
+  } else if (message.type === 'download-csv-blob') {
+    // Download CSV using blob URL from popup
+    try {
+      chrome.downloads.download({
+        url: message.blobUrl,
