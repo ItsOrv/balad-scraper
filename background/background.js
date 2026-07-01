@@ -442,3 +442,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           sendResponse({ success: false, error: chrome.runtime.lastError.message });
         } else {
           sendResponse({ success: true, downloadId: downloadId });
+        }
+      });
+    } catch (error) {
+      console.error('Download blob error:', error);
+      sendResponse({ success: false, error: error.message });
+    }
+    return true; // Keep channel open for async response
