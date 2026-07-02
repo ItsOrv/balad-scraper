@@ -449,3 +449,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       sendResponse({ success: false, error: error.message });
     }
     return true; // Keep channel open for async response
+  } else if (message.type === 'download-csv-content') {
+    // Download CSV using content from popup - use chrome.downloads API directly
+    // This is the most stable method - no executeScript, no blob URLs in popup
+    const startTime = Date.now();
+    const runId = 'run-' + Date.now();
+    console.log('[BACKGROUND-DOWNLOAD] Starting download process...');
+    
+    // #region agent log
