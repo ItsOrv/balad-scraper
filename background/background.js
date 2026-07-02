@@ -457,3 +457,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     console.log('[BACKGROUND-DOWNLOAD] Starting download process...');
     
     // #region agent log
+    fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:455',message:'Background download handler entered',data:{runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'A'})}).catch(()=>{});
+    // #endregion
+    
+    try {
+      const csvContent = message.csvContent;
+      const filename = message.filename || `balad-scraped-data-${Date.now()}.csv`;
+      const csvSize = csvContent ? csvContent.length : 0;
