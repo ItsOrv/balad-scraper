@@ -464,3 +464,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const csvContent = message.csvContent;
       const filename = message.filename || `balad-scraped-data-${Date.now()}.csv`;
       const csvSize = csvContent ? csvContent.length : 0;
+      const csvSizeKB = csvSize / 1024;
+      
+      console.log('[BACKGROUND-DOWNLOAD] Received request:', {
+        csvSize: csvSize,
+        csvSizeKB: csvSizeKB.toFixed(2) + ' KB',
+        filename: filename,
+        firstChars: csvContent ? csvContent.substring(0, 100) : 'null'
+      });
