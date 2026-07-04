@@ -472,3 +472,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         filename: filename,
         firstChars: csvContent ? csvContent.substring(0, 100) : 'null'
       });
+      
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:468',message:'CSV content received in background',data:{csvSize:csvSize,csvSizeKB:csvSizeKB.toFixed(2),runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'B'})}).catch(()=>{});
+      // #endregion
+      
+      if (!csvContent) {
+        console.error('[BACKGROUND-DOWNLOAD] ❌ No CSV content provided');
