@@ -479,3 +479,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       
       if (!csvContent) {
         console.error('[BACKGROUND-DOWNLOAD] ❌ No CSV content provided');
+        sendResponse({ success: false, error: 'No CSV content provided' });
+        return true;
+      }
+      
+      // Use data URL with chrome.downloads API
+      // This works in service worker context and is the most stable method
+      console.log('[BACKGROUND-DOWNLOAD] Step 1: Creating data URL...');
+      
