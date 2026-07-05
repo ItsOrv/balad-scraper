@@ -487,3 +487,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       // This works in service worker context and is the most stable method
       console.log('[BACKGROUND-DOWNLOAD] Step 1: Creating data URL...');
       
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:480',message:'Before encodeURIComponent',data:{csvSize:csvSize,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'C'})}).catch(()=>{});
+      // #endregion
+      
+      const dataUrl = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
+      const dataUrlSize = dataUrl.length;
+      const dataUrlSizeKB = dataUrlSize / 1024;
