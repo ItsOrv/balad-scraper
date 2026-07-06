@@ -502,3 +502,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       
       // #region agent log
       fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:488',message:'Data URL created',data:{dataUrlSize:dataUrlSize,dataUrlSizeKB:dataUrlSizeKB.toFixed(2),runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'D'})}).catch(()=>{});
+      // #endregion
+      
+      console.log('[BACKGROUND-DOWNLOAD] Step 2: Calling chrome.downloads.download...');
+      
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:492',message:'Before chrome.downloads.download',data:{dataUrlSize:dataUrlSize,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'E'})}).catch(()=>{});
+      // #endregion
