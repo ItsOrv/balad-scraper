@@ -494,3 +494,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const dataUrl = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
       const dataUrlSize = dataUrl.length;
       const dataUrlSizeKB = dataUrlSize / 1024;
+      console.log('[BACKGROUND-DOWNLOAD] Data URL created:', {
+        size: dataUrlSize,
+        sizeKB: dataUrlSizeKB.toFixed(2) + ' KB',
+        firstChars: dataUrl.substring(0, 150)
+      });
+      
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:488',message:'Data URL created',data:{dataUrlSize:dataUrlSize,dataUrlSizeKB:dataUrlSizeKB.toFixed(2),runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'D'})}).catch(()=>{});
