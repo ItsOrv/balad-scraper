@@ -509,3 +509,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       // #region agent log
       fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:492',message:'Before chrome.downloads.download',data:{dataUrlSize:dataUrlSize,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'E'})}).catch(()=>{});
       // #endregion
+      
+      chrome.downloads.download({
+        url: dataUrl,
+        filename: filename,
+        saveAs: true
+      }, (downloadId) => {
+        const elapsed = Date.now() - startTime;
+        console.log('[BACKGROUND-DOWNLOAD] Download callback called after', elapsed + 'ms:', {
