@@ -517,3 +517,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }, (downloadId) => {
         const elapsed = Date.now() - startTime;
         console.log('[BACKGROUND-DOWNLOAD] Download callback called after', elapsed + 'ms:', {
+          downloadId: downloadId,
+          lastError: chrome.runtime.lastError ? chrome.runtime.lastError.message : null
+        });
+        
+        // #region agent log
+        fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:500',message:'Download callback executed',data:{elapsed:elapsed,downloadId:downloadId,hasError:!!chrome.runtime.lastError,error:chrome.runtime.lastError?.message,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'F'})}).catch(()=>{});
+        // #endregion
