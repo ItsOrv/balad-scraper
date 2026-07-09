@@ -532,3 +532,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             elapsed: elapsed + 'ms'
           });
           
+          // If data URL fails (e.g., file too large), try content script method
+          console.log('[BACKGROUND-DOWNLOAD] Step 3: Trying content script fallback...');
+          chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+            console.log('[BACKGROUND-DOWNLOAD] Tabs query result:', {
+              tabsFound: tabs ? tabs.length : 0,
+              firstTab: tabs && tabs[0] ? {
+                id: tabs[0].id,
