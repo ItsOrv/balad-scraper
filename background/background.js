@@ -547,3 +547,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             if (tabs[0] && tabs[0].url && (tabs[0].url.startsWith('http://') || tabs[0].url.startsWith('https://'))) {
               // Try content script as fallback
               console.log('[BACKGROUND-DOWNLOAD] Sending message to content script...');
+              chrome.tabs.sendMessage(tabs[0].id, {
+                type: 'download-csv-file',
+                csvContent: csvContent,
+                filename: filename
+              }, (response) => {
+                console.log('[BACKGROUND-DOWNLOAD] Content script response:', {
+                  response: response,
