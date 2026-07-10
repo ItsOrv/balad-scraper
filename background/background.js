@@ -539,3 +539,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
               tabsFound: tabs ? tabs.length : 0,
               firstTab: tabs && tabs[0] ? {
                 id: tabs[0].id,
+                url: tabs[0].url,
+                isHttp: tabs[0].url && (tabs[0].url.startsWith('http://') || tabs[0].url.startsWith('https://'))
+              } : null
+            });
+            
+            if (tabs[0] && tabs[0].url && (tabs[0].url.startsWith('http://') || tabs[0].url.startsWith('https://'))) {
+              // Try content script as fallback
+              console.log('[BACKGROUND-DOWNLOAD] Sending message to content script...');
