@@ -554,3 +554,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
               }, (response) => {
                 console.log('[BACKGROUND-DOWNLOAD] Content script response:', {
                   response: response,
+                  lastError: chrome.runtime.lastError ? chrome.runtime.lastError.message : null
+                });
+                
+                if (chrome.runtime.lastError) {
+                  console.error('[BACKGROUND-DOWNLOAD] ❌ Content script error:', chrome.runtime.lastError.message);
+                  sendResponse({ success: false, error: chrome.runtime.lastError.message });
+                } else {
+                  sendResponse({ success: response && response.success || false });
