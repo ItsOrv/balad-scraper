@@ -562,3 +562,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
                   sendResponse({ success: false, error: chrome.runtime.lastError.message });
                 } else {
                   sendResponse({ success: response && response.success || false });
+                }
+              });
+            } else {
+              console.error('[BACKGROUND-DOWNLOAD] ❌ No suitable tab found');
+              sendResponse({ success: false, error: 'No suitable tab for download' });
+            }
+          });
