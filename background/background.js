@@ -569,3 +569,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
               sendResponse({ success: false, error: 'No suitable tab for download' });
             }
           });
+        } else {
+          console.log('[BACKGROUND-DOWNLOAD] ✅ Download successful!', {
+            downloadId: downloadId,
+            elapsed: elapsed + 'ms'
+          });
+          
+          // #region agent log
+          fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:540',message:'Download reported successful, before sendResponse',data:{elapsed:elapsed,downloadId:downloadId,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'G'})}).catch(()=>{});
