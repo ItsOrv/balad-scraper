@@ -584,3 +584,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           // Monitor service worker after response
           setTimeout(() => {
             // #region agent log
+            fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:548',message:'Post-download check (3s after callback)',data:{elapsed:Date.now()-startTime,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'H'})}).catch(()=>{});
+            // #endregion
+          }, 3000);
+        }
+      });
+    } catch (error) {
+      const elapsed = Date.now() - startTime;
+      console.error('[BACKGROUND-DOWNLOAD] ❌ Exception caught after', elapsed + 'ms:', {
