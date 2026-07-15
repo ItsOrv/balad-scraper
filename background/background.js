@@ -599,3 +599,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       
       // #region agent log
       fetch('http://127.0.0.1:7242/ingest/1dd74b69-a274-4b85-87f6-73e0c1d2bf41',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'background.js:560',message:'Exception in background download',data:{error:error.message,stack:error.stack,name:error.name,elapsed:elapsed,runId:runId},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'I'})}).catch(()=>{});
+      // #endregion
+      
+      sendResponse({ success: false, error: error.message });
+    }
+    return true; // Keep channel open for async response
+  }
+});
+
