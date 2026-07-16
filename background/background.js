@@ -607,3 +607,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
+// Load state on startup
+chrome.storage.local.get(['scrapingState'], (result) => {
+  if (result.scrapingState) {
+    scrapingState = { ...scrapingState, ...result.scrapingState };
+  }
+});
+
