@@ -6,3 +6,11 @@
  * @returns {string} - CSV string with UTF-8 BOM
  */
 function exportToCSV(businesses) {
+  if (!businesses || businesses.length === 0) {
+    return '';
+  }
+
+  // Define CSV headers
+  const headers = [
+    'نام کسب‌وکار',
+    'آدرس',
