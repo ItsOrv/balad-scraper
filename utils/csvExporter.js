@@ -29,3 +29,10 @@ function exportToCSV(businesses) {
       escapeCSV(business.email || ''),
       escapeCSV(business.website || ''),
       escapeCSV(business.category || '')
+    ];
+  });
+
+  // Combine headers and rows
+  const csvContent = [
+    headers.join(','),
+    ...rows.map(row => row.join(','))
