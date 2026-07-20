@@ -36,3 +36,11 @@ function exportToCSV(businesses) {
   const csvContent = [
     headers.join(','),
     ...rows.map(row => row.join(','))
+  ].join('\n');
+
+  // Add UTF-8 BOM for proper Persian character display
+  const BOM = '\uFEFF';
+  return BOM + csvContent;
+}
+
+/**
