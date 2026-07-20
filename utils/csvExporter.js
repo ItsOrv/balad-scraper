@@ -44,3 +44,10 @@ function exportToCSV(businesses) {
 }
 
 /**
+ * Escape CSV field (handle commas, quotes, newlines)
+ * @param {string} field - Field value to escape
+ * @returns {string} - Escaped field value
+ */
+function escapeCSV(field) {
+  if (field === null || field === undefined) {
+    return '';
