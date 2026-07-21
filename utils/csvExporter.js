@@ -51,3 +51,11 @@ function exportToCSV(businesses) {
 function escapeCSV(field) {
   if (field === null || field === undefined) {
     return '';
+  }
+
+  const str = String(field);
+  
+  // If field contains comma, quote, or newline, wrap in quotes and escape quotes
+  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
