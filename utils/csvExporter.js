@@ -59,3 +59,10 @@ function escapeCSV(field) {
   if (str.includes(',') || str.includes('"') || str.includes('\n')) {
     return '"' + str.replace(/"/g, '""') + '"';
   }
+  
+  return str;
+}
+
+/**
+ * Download CSV file
+ * @param {string} csvContent - CSV content string
