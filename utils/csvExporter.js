@@ -82,3 +82,7 @@ function downloadCSV(csvContent, filename = 'balad-scraped-data.csv') {
 }
 
 // Export for use in other scripts
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { exportToCSV, escapeCSV, downloadCSV };
+}
+
