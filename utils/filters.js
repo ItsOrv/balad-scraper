@@ -9,3 +9,10 @@
 function applyFilters(business, filters) {
   // Filter by business name (text search)
   if (filters.businessName && filters.businessName.trim() !== '') {
+    const name = (business.name || '').toLowerCase();
+    const searchTerm = filters.businessName.toLowerCase();
+    if (!name.includes(searchTerm)) {
+      return false;
+    }
+  }
+
