@@ -16,3 +16,11 @@ function applyFilters(business, filters) {
     }
   }
 
+  // Filter by email existence
+  if (filters.hasEmail) {
+    if (!business.email || business.email.trim() === '') {
+      return false;
+    }
+  }
+
+  // Filter by website existence
