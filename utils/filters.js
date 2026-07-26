@@ -24,3 +24,10 @@ function applyFilters(business, filters) {
   }
 
   // Filter by website existence
+  if (filters.hasWebsite) {
+    if (!business.website || business.website.trim() === '') {
+      return false;
+    }
+  }
+
+  // Filter by category
