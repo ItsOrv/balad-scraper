@@ -31,3 +31,11 @@ function applyFilters(business, filters) {
   }
 
   // Filter by category
+  if (filters.category && filters.category.trim() !== '') {
+    const category = (business.category || '').toLowerCase();
+    const searchTerm = filters.category.toLowerCase();
+    if (!category.includes(searchTerm)) {
+      return false;
+    }
+  }
+
