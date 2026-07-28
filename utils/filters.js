@@ -46,3 +46,11 @@ function applyFilters(business, filters) {
  * Filter an array of businesses
  * @param {Array} businesses - Array of business objects
  * @param {Object} filters - Filter criteria
+ * @returns {Array} - Filtered array of businesses
+ */
+function filterBusinesses(businesses, filters) {
+  if (!filters || Object.keys(filters).length === 0) {
+    return businesses;
+  }
+
+  return businesses.filter(business => applyFilters(business, filters));
