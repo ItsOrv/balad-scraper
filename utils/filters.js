@@ -39,3 +39,10 @@ function applyFilters(business, filters) {
     }
   }
 
+  return true;
+}
+
+/**
+ * Filter an array of businesses
+ * @param {Array} businesses - Array of business objects
+ * @param {Object} filters - Filter criteria
