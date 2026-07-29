@@ -54,3 +54,10 @@ function filterBusinesses(businesses, filters) {
   }
 
   return businesses.filter(business => applyFilters(business, filters));
+}
+
+// Export for use in other scripts
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { applyFilters, filterBusinesses };
+}
+
