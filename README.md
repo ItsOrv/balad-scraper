@@ -38,3 +38,11 @@
 
 ```
 irani-map-scrapper/
+├── manifest.json          # تنظیمات افزونه
+├── popup/                 # رابط کاربری
+│   ├── popup.html
+│   ├── popup.js
+│   └── popup.css
+├── content/               # کد استخراج داده
+│   └── content.js
+├── background/            # مدیریت فرآیند
