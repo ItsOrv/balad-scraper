@@ -46,3 +46,10 @@ irani-map-scrapper/
 ├── content/               # کد استخراج داده
 │   └── content.js
 ├── background/            # مدیریت فرآیند
+│   └── background.js
+├── utils/                 # توابع کمکی
+│   ├── filters.js
+│   └── csvExporter.js
+└── icons/                 # آیکون‌ها
+```
+
