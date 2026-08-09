@@ -14,3 +14,10 @@
 - مرورگر بعد از کلیک روی دانلود فریز می‌شه
 - بعد از چند ثانیه مرورگر کرش می‌کنه
 - باید مرورگر رو restart کنید
+
+**راه‌حل‌های امتحان شده:**
+- حذف cleanup دستی (removeChild و revokeObjectURL) - کار نکرد
+- استفاده از blob URL در content script به جای data URL در service worker - کار نکرد
+- اضافه کردن تاخیر در cleanup - کار نکرد
+- استفاده از requestAnimationFrame - کار نکرد
+
