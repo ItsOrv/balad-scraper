@@ -21,3 +21,11 @@
 - اضافه کردن تاخیر در cleanup - کار نکرد
 - استفاده از requestAnimationFrame - کار نکرد
 
+**علت:** هنوز مشخص نیست. احتمالاً مشکل از مدیریت memory یا blob URL هست.
+
+**فایل‌های مرتبط:**
+- `popup/popup.js` - تابع downloadCSVDirect
+- `content/content.js` - تابع downloadCSV
+- `background/background.js` - handler دانلود
+
+**کمک نیاز داره:** بله، خیلی. این مهم‌ترین مشکل پروژه هست.
