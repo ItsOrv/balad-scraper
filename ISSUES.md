@@ -60,3 +60,10 @@
 
 ### 3. قطع ارتباط Content Script
 
+**وضعیت:** تا حدی حل شده  
+**اولویت:** متوسط  
+**توضیحات:** گاهی ارتباط بین content script و background script قطع می‌شه و پیام‌ها ارسال نمی‌شن.
+
+**علائم:**
+- خطای "Could not establish connection. Receiving end does not exist"
+- اطلاعات جزئیات استخراج نمی‌شه
