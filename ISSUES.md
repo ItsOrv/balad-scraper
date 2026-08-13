@@ -52,3 +52,11 @@
 
 **راه‌حل بهتر:** احتمالاً باید تاخیرها رو بیشتر کنیم یا از روش دیگه‌ای استفاده کنیم. یا شاید باید user agent و headerهای دیگه رو تغییر بدیم.
 
+**فایل‌های مرتبط:**
+- `background/background.js` - حلقه استخراج جزئیات
+- `content/content.js` - تابع getBusinessDetailInfo
+
+---
+
+### 3. قطع ارتباط Content Script
+
