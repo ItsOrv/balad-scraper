@@ -67,3 +67,11 @@
 **علائم:**
 - خطای "Could not establish connection. Receiving end does not exist"
 - اطلاعات جزئیات استخراج نمی‌شه
+- استخراج ادامه پیدا می‌کنه ولی بدون اطلاعات کامل
+
+**راه‌حل فعلی:**
+- به جای navigation از fetch API استفاده کردم
+- از chrome.scripting.executeScript استفاده کردم
+- بازم گاهی پیش میاد
+
+**علت:** احتمالاً service worker terminate می‌شه یا صفحه reload می‌شه
