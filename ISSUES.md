@@ -75,3 +75,11 @@
 - بازم گاهی پیش میاد
 
 **علت:** احتمالاً service worker terminate می‌شه یا صفحه reload می‌شه
+
+**فایل‌های مرتبط:**
+- `background/background.js` - ارسال پیام به content script
+- `content/content.js` - دریافت پیام‌ها
+
+---
+
+## مشکلات متوسط
