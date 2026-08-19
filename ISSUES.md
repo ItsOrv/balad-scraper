@@ -121,3 +121,10 @@
 **علت احتمالی:**
 - Selector دکمه "صفحه بعد" تغییر کرده
 - مشکل timing با React/Next.js
+- infinite scroll درست handle نمی‌شه
+
+**فایل‌های مرتبط:**
+- `content/content.js` - توابع navigation
+
+---
+
