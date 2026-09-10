@@ -22,3 +22,11 @@ Thumbs.db
 test-results/
 coverage/
 
+# Scraped data (example files)
+*.csv
+!test/*.csv
+
+# Temporary files
+*.tmp
+*.temp
+
