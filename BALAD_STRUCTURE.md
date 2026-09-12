@@ -6,3 +6,11 @@
 
 ### ساختار کلی
 - سایت از **Next.js** استفاده می‌کند
+- داده‌ها در تگ `<script id="__NEXT_DATA__">` قرار دارند
+- ساختار React با Server-Side Rendering
+
+### ساختار داده‌ها
+
+#### 1. Next.js Data Structure
+```javascript
+{
