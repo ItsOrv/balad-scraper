@@ -21,3 +21,11 @@
           {
             type: "horizontal_list",
             data: {
+              items: [
+                {
+                  name: "نام کسب‌وکار",
+                  category: "دسته‌بندی",
+                  centerPoint: { coordinates: [lon, lat] },
+                  urlTitle: "url-slug",
+                  rating: { score: 4.5, count: 100 }
+                }
