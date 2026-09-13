@@ -14,3 +14,10 @@
 #### 1. Next.js Data Structure
 ```javascript
 {
+  props: {
+    pageProps: {
+      data: {
+        widgets: [
+          {
+            type: "horizontal_list",
+            data: {
