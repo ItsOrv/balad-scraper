@@ -29,3 +29,10 @@
                   urlTitle: "url-slug",
                   rating: { score: 4.5, count: 100 }
                 }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
