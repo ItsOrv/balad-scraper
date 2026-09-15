@@ -44,3 +44,10 @@
 - مثال: `PoiItem_container__3Rj7u`, `Button_button__NTtqi`
 - استفاده از CSS Modules
 
+### Selectorهای به‌روزرسانی شده
+
+#### برای استخراج داده:
+1. **اولویت اول**: استخراج از `__NEXT_DATA__` script tag
+2. **اولویت دوم**: استخراج از DOM با selectorهای عمومی
+
+#### Selectorهای DOM:
