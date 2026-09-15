@@ -36,3 +36,11 @@
       }
     }
   }
+}
+```
+
+#### 2. DOM Structure
+- کلاس‌های CSS با BEM-like naming: `ComponentName_element__hash`
+- مثال: `PoiItem_container__3Rj7u`, `Button_button__NTtqi`
+- استفاده از CSS Modules
+
