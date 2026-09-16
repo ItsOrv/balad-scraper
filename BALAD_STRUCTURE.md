@@ -51,3 +51,11 @@
 2. **اولویت دوم**: استخراج از DOM با selectorهای عمومی
 
 #### Selectorهای DOM:
+- `a[href*="/poi/"]` - لینک‌های کسب‌وکارها
+- `[class*="PoiItem"]` - آیتم‌های POI
+- `[class*="business"]` - کسب‌وکارها
+- `h2, h3, h4` - عناوین
+
+### Pagination
+- استفاده از `aria-label` با متن فارسی "بعدی"
+- ممکن است از infinite scroll استفاده شود
