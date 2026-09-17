@@ -66,3 +66,11 @@
 1. **داده‌های کامل**: اطلاعات کامل‌تر در JSON موجود است تا DOM
 2. **Phone و Email**: در ساختار JSON موجود نیست، باید از صفحه جزئیات استخراج شود
 3. **Dynamic Loading**: محتوا با React رندر می‌شود، نیاز به wait برای render
+4. **Infinite Scroll**: ممکن است از scroll برای load بیشتر استفاده شود
+
+### بهبودهای اعمال شده
+
+1. ✅ استخراج از `__NEXT_DATA__` اضافه شد
+2. ✅ Selectorهای DOM به‌روزرسانی شدند
+3. ✅ پشتیبانی از infinite scroll
+4. ✅ Wait time برای React render افزایش یافت
