@@ -74,3 +74,10 @@
 2. ✅ Selectorهای DOM به‌روزرسانی شدند
 3. ✅ پشتیبانی از infinite scroll
 4. ✅ Wait time برای React render افزایش یافت
+5. ✅ Fallback به DOM scraping اگر JSON موجود نباشد
+
+### نیاز به بررسی بیشتر
+
+برای استخراج کامل اطلاعات (phone, email):
+- باید به صفحه جزئیات هر کسب‌وکار برویم
+- یا از API داخلی سایت استفاده کنیم (نیاز به بررسی Network tab)
