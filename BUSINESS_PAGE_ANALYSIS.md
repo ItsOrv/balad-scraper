@@ -12,3 +12,11 @@
    - Format 1: `https://balad.ir/poi/{token}` (استفاده از token)
    - Format 2: `https://balad.ir/{urlTitle}` (استفاده از urlTitle - ممکن است 404 بدهد)
 
+2. **داده‌های موجود در صفحه اصلی**:
+   - `name`: نام کسب‌وکار
+   - `category`: دسته‌بندی
+   - `token`: شناسه یکتا
+   - `urlTitle`: عنوان URL
+   - `centerPoint`: مختصات جغرافیایی
+   - `rating`: امتیاز و تعداد نظرات
+
