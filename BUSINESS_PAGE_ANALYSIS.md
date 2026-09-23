@@ -42,3 +42,11 @@
 
 ### کد پیشنهادی برای استخراج از صفحه جزئیات
 
+```javascript
+// در content script
+async function scrapeBusinessDetail(businessUrl) {
+  // باز کردن صفحه جزئیات در tab جدید یا iframe
+  // استخراج phone و email
+  // بازگشت به صفحه لیست
+}
+```
