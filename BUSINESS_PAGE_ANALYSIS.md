@@ -50,3 +50,10 @@ async function scrapeBusinessDetail(businessUrl) {
   // بازگشت به صفحه لیست
 }
 ```
+
+### نکات مهم
+
+- صفحه جزئیات ممکن است نیاز به JavaScript برای render داشته باشد
+- باید منتظر لود کامل صفحه بمانیم
+- Selectorهای CSS ممکن است نیاز به تنظیم داشته باشند
+
