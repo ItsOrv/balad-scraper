@@ -37,3 +37,10 @@ function exportToCSV(businesses) {
   });
 
   const csvContent = [
+    headers.join(','),
+    ...rows.map(row => row.join(','))
+  ].join('\n');
+
+  const BOM = '\uFEFF';
+  return BOM + csvContent;
+}
