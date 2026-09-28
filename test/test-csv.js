@@ -44,3 +44,11 @@ function exportToCSV(businesses) {
   const BOM = '\uFEFF';
   return BOM + csvContent;
 }
+
+// Test cases
+const testBusinesses = [
+  {
+    name: 'رستوران سنتی',
+    address: 'تهران، خیابان ولیعصر',
+    phone: '021-12345678',
+    email: 'info@restaurant.com',
