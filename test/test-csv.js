@@ -59,3 +59,11 @@ const testBusinesses = [
     name: 'کافی‌شاپ',
     address: 'اصفهان',
     phone: '031-87654321',
+    email: '',
+    website: '',
+    category: 'کافی‌شاپ'
+  }
+];
+
+// Test 1: Basic CSV export
+console.log('Test 1: Basic CSV export');
