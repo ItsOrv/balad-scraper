@@ -67,3 +67,11 @@ const testBusinesses = [
 
 // Test 1: Basic CSV export
 console.log('Test 1: Basic CSV export');
+const csv = exportToCSV(testBusinesses);
+console.assert(csv.includes('نام کسب‌وکار'), 'Should contain headers');
+console.assert(csv.includes('رستوران سنتی'), 'Should contain business name');
+console.assert(csv.includes('تهران'), 'Should contain address');
+console.assert(csv.charCodeAt(0) === 0xFEFF, 'Should start with UTF-8 BOM');
+console.log('✓ Passed');
+
+// Test 2: Empty array
