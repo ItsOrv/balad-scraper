@@ -75,3 +75,10 @@ console.assert(csv.charCodeAt(0) === 0xFEFF, 'Should start with UTF-8 BOM');
 console.log('✓ Passed');
 
 // Test 2: Empty array
+console.log('\nTest 2: Empty array');
+const csvEmpty = exportToCSV([]);
+console.assert(csvEmpty === '', 'Should return empty string');
+console.log('✓ Passed');
+
+// Test 3: Special characters (commas, quotes)
+console.log('\nTest 3: Special characters handling');
