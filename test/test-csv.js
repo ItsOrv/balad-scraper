@@ -82,3 +82,11 @@ console.log('✓ Passed');
 
 // Test 3: Special characters (commas, quotes)
 console.log('\nTest 3: Special characters handling');
+const specialBusiness = [{
+  name: 'رستوران "مشهور"',
+  address: 'تهران، خیابان ولیعصر، پلاک 123',
+  phone: '021-12345678',
+  email: '',
+  website: '',
+  category: 'رستوران'
+}];
