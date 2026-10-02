@@ -90,3 +90,10 @@ const specialBusiness = [{
   website: '',
   category: 'رستوران'
 }];
+const csvSpecial = exportToCSV(specialBusiness);
+console.assert(csvSpecial.includes('"رستوران ""مشهور"""'), 'Should escape quotes');
+console.log('✓ Passed');
+
+console.log('\n✅ All CSV export tests passed!');
+console.log('\nSample CSV output:');
+console.log(csv);
