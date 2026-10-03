@@ -5,3 +5,11 @@ function applyFilters(business, filters) {
   if (!filters || Object.keys(filters).length === 0) {
     return true;
   }
+
+  if (filters.businessName && filters.businessName.trim() !== '') {
+    const name = (business.name || '').toLowerCase();
+    const searchTerm = filters.businessName.toLowerCase();
+    if (!name.includes(searchTerm)) {
+      return false;
+    }
+  }
