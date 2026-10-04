@@ -13,3 +13,10 @@ function applyFilters(business, filters) {
       return false;
     }
   }
+
+  if (filters.hasEmail) {
+    if (!business.email || business.email.trim() === '') {
+      return false;
+    }
+  }
+
