@@ -20,3 +20,11 @@ function applyFilters(business, filters) {
     }
   }
 
+  if (filters.hasWebsite) {
+    if (!business.website || business.website.trim() === '') {
+      return false;
+    }
+  }
+
+  if (filters.category && filters.category.trim() !== '') {
+    const category = (business.category || '').toLowerCase();
