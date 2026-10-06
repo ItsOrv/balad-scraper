@@ -35,3 +35,11 @@ function applyFilters(business, filters) {
   }
 
   return true;
+}
+
+// Test cases
+const testBusinesses = [
+  {
+    name: 'رستوران سنتی',
+    address: 'تهران',
+    phone: '021-12345678',
