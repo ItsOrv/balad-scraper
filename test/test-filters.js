@@ -51,3 +51,10 @@ const testBusinesses = [
     name: 'کافی‌شاپ مدرن',
     address: 'اصفهان',
     phone: '031-87654321',
+    email: '',
+    website: 'https://cafe.com',
+    category: 'کافی‌شاپ'
+  },
+  {
+    name: 'فروشگاه لوازم خانگی',
+    address: 'مشهد',
