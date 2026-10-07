@@ -43,3 +43,11 @@ const testBusinesses = [
     name: 'رستوران سنتی',
     address: 'تهران',
     phone: '021-12345678',
+    email: 'info@restaurant.com',
+    website: 'https://restaurant.com',
+    category: 'رستوران'
+  },
+  {
+    name: 'کافی‌شاپ مدرن',
+    address: 'اصفهان',
+    phone: '031-87654321',
