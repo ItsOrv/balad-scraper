@@ -58,3 +58,11 @@ const testBusinesses = [
   {
     name: 'فروشگاه لوازم خانگی',
     address: 'مشهد',
+    phone: '051-11111111',
+    email: 'shop@example.com',
+    website: '',
+    category: 'فروشگاه'
+  }
+];
+
+// Test 1: No filters
