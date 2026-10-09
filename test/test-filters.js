@@ -66,3 +66,11 @@ const testBusinesses = [
 ];
 
 // Test 1: No filters
+console.log('Test 1: No filters');
+const result1 = testBusinesses.filter(b => applyFilters(b, {}));
+console.assert(result1.length === 3, 'Should return all businesses');
+console.log('✓ Passed');
+
+// Test 2: Filter by business name
+console.log('\nTest 2: Filter by business name (رستوران)');
+const result2 = testBusinesses.filter(b => applyFilters(b, { businessName: 'رستوران' }));
