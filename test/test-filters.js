@@ -74,3 +74,10 @@ console.log('✓ Passed');
 // Test 2: Filter by business name
 console.log('\nTest 2: Filter by business name (رستوران)');
 const result2 = testBusinesses.filter(b => applyFilters(b, { businessName: 'رستوران' }));
+console.assert(result2.length === 1, 'Should return 1 restaurant');
+console.assert(result2[0].name === 'رستوران سنتی', 'Should be the restaurant');
+console.log('✓ Passed');
+
+// Test 3: Filter by email existence
+console.log('\nTest 3: Filter by email existence');
+const result3 = testBusinesses.filter(b => applyFilters(b, { hasEmail: true }));
