@@ -81,3 +81,11 @@ console.log('✓ Passed');
 // Test 3: Filter by email existence
 console.log('\nTest 3: Filter by email existence');
 const result3 = testBusinesses.filter(b => applyFilters(b, { hasEmail: true }));
+console.assert(result3.length === 2, 'Should return 2 businesses with email');
+console.log('✓ Passed');
+
+// Test 4: Filter by website existence
+console.log('\nTest 4: Filter by website existence');
+const result4 = testBusinesses.filter(b => applyFilters(b, { hasWebsite: true }));
+console.assert(result4.length === 2, 'Should return 2 businesses with website');
+console.log('✓ Passed');
