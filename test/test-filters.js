@@ -89,3 +89,10 @@ console.log('\nTest 4: Filter by website existence');
 const result4 = testBusinesses.filter(b => applyFilters(b, { hasWebsite: true }));
 console.assert(result4.length === 2, 'Should return 2 businesses with website');
 console.log('✓ Passed');
+
+// Test 5: Combined filters
+console.log('\nTest 5: Combined filters (hasEmail + category)');
+const result5 = testBusinesses.filter(b => applyFilters(b, { 
+  hasEmail: true, 
+  category: 'رستوران' 
+}));
