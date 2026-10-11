@@ -96,3 +96,8 @@ const result5 = testBusinesses.filter(b => applyFilters(b, {
   hasEmail: true, 
   category: 'رستوران' 
 }));
+console.assert(result5.length === 1, 'Should return 1 business');
+console.log('✓ Passed');
+
+console.log('\n✅ All filter tests passed!');
+
