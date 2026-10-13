@@ -9,3 +9,10 @@ console.log('Testing manifest.json structure...\n');
 const manifestPath = path.join(__dirname, '..', 'manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
 
+let errors = [];
+let warnings = [];
+
+// Check manifest version
+if (manifest.manifest_version !== 3) {
+  errors.push('manifest_version must be 3');
+} else {
