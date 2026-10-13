@@ -16,3 +16,11 @@ let warnings = [];
 if (manifest.manifest_version !== 3) {
   errors.push('manifest_version must be 3');
 } else {
+  console.log('✓ manifest_version is 3');
+}
+
+// Check required fields
+const requiredFields = ['name', 'version', 'description'];
+requiredFields.forEach(field => {
+  if (!manifest[field]) {
+    errors.push(`Missing required field: ${field}`);
