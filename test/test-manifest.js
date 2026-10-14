@@ -24,3 +24,10 @@ const requiredFields = ['name', 'version', 'description'];
 requiredFields.forEach(field => {
   if (!manifest[field]) {
     errors.push(`Missing required field: ${field}`);
+  } else {
+    console.log(`✓ ${field}: ${manifest[field]}`);
+  }
+});
+
+// Check permissions
+const requiredPermissions = ['activeTab', 'storage', 'tabs', 'downloads'];
