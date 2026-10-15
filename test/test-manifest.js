@@ -31,3 +31,11 @@ requiredFields.forEach(field => {
 
 // Check permissions
 const requiredPermissions = ['activeTab', 'storage', 'tabs', 'downloads'];
+const manifestPermissions = manifest.permissions || [];
+requiredPermissions.forEach(perm => {
+  if (!manifestPermissions.includes(perm)) {
+    errors.push(`Missing permission: ${perm}`);
+  } else {
+    console.log(`✓ Permission: ${perm}`);
+  }
+});
