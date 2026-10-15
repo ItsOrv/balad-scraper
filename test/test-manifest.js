@@ -39,3 +39,11 @@ requiredPermissions.forEach(perm => {
     console.log(`✓ Permission: ${perm}`);
   }
 });
+
+// Check host_permissions
+if (!manifest.host_permissions || manifest.host_permissions.length === 0) {
+  warnings.push('No host_permissions specified');
+} else {
+  console.log(`✓ Host permissions: ${manifest.host_permissions.length} entries`);
+}
+
