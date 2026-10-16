@@ -47,3 +47,10 @@ if (!manifest.host_permissions || manifest.host_permissions.length === 0) {
   console.log(`✓ Host permissions: ${manifest.host_permissions.length} entries`);
 }
 
+// Check background service worker
+if (!manifest.background || !manifest.background.service_worker) {
+  errors.push('Background service worker not specified');
+} else {
+  const bgPath = path.join(__dirname, '..', manifest.background.service_worker);
+  if (!fs.existsSync(bgPath)) {
+    errors.push(`Background script not found: ${manifest.background.service_worker}`);
