@@ -54,3 +54,11 @@ if (!manifest.background || !manifest.background.service_worker) {
   const bgPath = path.join(__dirname, '..', manifest.background.service_worker);
   if (!fs.existsSync(bgPath)) {
     errors.push(`Background script not found: ${manifest.background.service_worker}`);
+  } else {
+    console.log(`✓ Background script exists: ${manifest.background.service_worker}`);
+  }
+}
+
+// Check popup
+if (!manifest.action || !manifest.action.default_popup) {
+  warnings.push('No popup specified');
