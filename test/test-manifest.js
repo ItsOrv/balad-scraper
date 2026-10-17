@@ -62,3 +62,10 @@ if (!manifest.background || !manifest.background.service_worker) {
 // Check popup
 if (!manifest.action || !manifest.action.default_popup) {
   warnings.push('No popup specified');
+} else {
+  const popupPath = path.join(__dirname, '..', manifest.action.default_popup);
+  if (!fs.existsSync(popupPath)) {
+    errors.push(`Popup file not found: ${manifest.action.default_popup}`);
+  } else {
+    console.log(`✓ Popup file exists: ${manifest.action.default_popup}`);
+  }
