@@ -69,3 +69,11 @@ if (!manifest.action || !manifest.action.default_popup) {
   } else {
     console.log(`✓ Popup file exists: ${manifest.action.default_popup}`);
   }
+}
+
+// Check content scripts
+if (!manifest.content_scripts || manifest.content_scripts.length === 0) {
+  warnings.push('No content scripts specified');
+} else {
+  manifest.content_scripts.forEach((script, idx) => {
+    if (!script.js || script.js.length === 0) {
