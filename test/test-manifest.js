@@ -77,3 +77,11 @@ if (!manifest.content_scripts || manifest.content_scripts.length === 0) {
 } else {
   manifest.content_scripts.forEach((script, idx) => {
     if (!script.js || script.js.length === 0) {
+      errors.push(`Content script ${idx} has no JS files`);
+    } else {
+      script.js.forEach(jsFile => {
+        const jsPath = path.join(__dirname, '..', jsFile);
+        if (!fs.existsSync(jsPath)) {
+          errors.push(`Content script not found: ${jsFile}`);
+        } else {
+          console.log(`✓ Content script exists: ${jsFile}`);
