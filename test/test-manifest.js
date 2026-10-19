@@ -85,3 +85,10 @@ if (!manifest.content_scripts || manifest.content_scripts.length === 0) {
           errors.push(`Content script not found: ${jsFile}`);
         } else {
           console.log(`✓ Content script exists: ${jsFile}`);
+        }
+      });
+    }
+  });
+}
+
+// Summary
