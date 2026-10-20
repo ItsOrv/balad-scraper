@@ -92,3 +92,11 @@ if (!manifest.content_scripts || manifest.content_scripts.length === 0) {
 }
 
 // Summary
+console.log('\n' + '='.repeat(50));
+if (errors.length === 0) {
+  console.log('✅ All critical checks passed!');
+} else {
+  console.log('✗ ERRORS FOUND:');
+  errors.forEach(e => console.log(`  - ${e}`));
+}
+
