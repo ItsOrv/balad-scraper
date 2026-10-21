@@ -100,3 +100,10 @@ if (errors.length === 0) {
   errors.forEach(e => console.log(`  - ${e}`));
 }
 
+if (warnings.length > 0) {
+  console.log('\n⚠ WARNINGS:');
+  warnings.forEach(w => console.log(`  - ${w}`));
+}
+
+process.exit(errors.length > 0 ? 1 : 0);
+
