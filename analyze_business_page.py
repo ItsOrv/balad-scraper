@@ -21,3 +21,10 @@ if match:
         if widget.get('type') == 'horizontal_list':
             items = widget.get('data', {}).get('items', [])
             if items:
+                first_item = items[0]
+                url_title = first_item.get('urlTitle', '')
+                if url_title:
+                    # Properly encode the URL
+                    business_url = f'https://balad.ir/{url_title}'
+                    print(f"\n=== Found Business ===")
+                    print(f"Name: {first_item.get('name', 'N/A')}")
