@@ -13,3 +13,11 @@ with urllib.request.urlopen(req, timeout=10) as response:
 
 # Extract __NEXT_DATA__
 match = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.DOTALL)
+if match:
+    data = json.loads(match.group(1))
+    widgets = data.get('props', {}).get('pageProps', {}).get('data', {}).get('widgets', [])
+    
+    for widget in widgets:
+        if widget.get('type') == 'horizontal_list':
+            items = widget.get('data', {}).get('items', [])
+            if items:
