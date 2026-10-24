@@ -28,3 +28,11 @@ if match:
                     business_url = f'https://balad.ir/{url_title}'
                     print(f"\n=== Found Business ===")
                     print(f"Name: {first_item.get('name', 'N/A')}")
+                    print(f"Category: {first_item.get('category', 'N/A')}")
+                    print(f"URL: {business_url}")
+                    
+                    # Parse and properly encode URL
+                    parsed = urllib.parse.urlparse(business_url)
+                    encoded_path = urllib.parse.quote(parsed.path, safe='/')
+                    encoded_url = f"{parsed.scheme}://{parsed.netloc}{encoded_path}"
+                    print(f"Encoded URL: {encoded_url}")
