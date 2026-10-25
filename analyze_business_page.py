@@ -36,3 +36,10 @@ if match:
                     encoded_path = urllib.parse.quote(parsed.path, safe='/')
                     encoded_url = f"{parsed.scheme}://{parsed.netloc}{encoded_path}"
                     print(f"Encoded URL: {encoded_url}")
+                    
+                    # Get business detail page
+                    print("\n=== Fetching Detail Page ===")
+                    detail_req = urllib.request.Request(
+                        encoded_url, 
+                        headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'}
+                    )
