@@ -43,3 +43,11 @@ if match:
                         encoded_url, 
                         headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36'}
                     )
+                    try:
+                        with urllib.request.urlopen(detail_req, timeout=15) as detail_response:
+                            detail_html = detail_response.read().decode('utf-8')
+                            
+                            # Extract __NEXT_DATA__ from detail page
+                            detail_match = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', detail_html, re.DOTALL)
+                            if detail_match:
+                                detail_data = json.loads(detail_match.group(1))
