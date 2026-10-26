@@ -51,3 +51,10 @@ if match:
                             detail_match = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', detail_html, re.DOTALL)
                             if detail_match:
                                 detail_data = json.loads(detail_match.group(1))
+                                print("\n=== Business Detail Data Structure ===")
+                                
+                                # Pretty print the structure
+                                def print_structure(obj, indent=0, max_depth=3):
+                                    if indent > max_depth:
+                                        return
+                                    prefix = "  " * indent
