@@ -65,3 +65,11 @@ if match:
                                                 print_structure(value, indent+1, max_depth)
                                             else:
                                                 print(f"{prefix}{key}: {str(value)[:100]}")
+                                    elif isinstance(obj, list):
+                                        for i, item in enumerate(obj[:5]):  # Limit to first 5 items
+                                            print(f"{prefix}[{i}]:")
+                                            print_structure(item, indent+1, max_depth)
+                                
+                                print_structure(detail_data)
+                                
+                                # Look for phone/email in the data
