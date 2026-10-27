@@ -58,3 +58,10 @@ if match:
                                     if indent > max_depth:
                                         return
                                     prefix = "  " * indent
+                                    if isinstance(obj, dict):
+                                        for key, value in list(obj.items())[:10]:  # Limit to first 10 items
+                                            if isinstance(value, (dict, list)):
+                                                print(f"{prefix}{key}:")
+                                                print_structure(value, indent+1, max_depth)
+                                            else:
+                                                print(f"{prefix}{key}: {str(value)[:100]}")
