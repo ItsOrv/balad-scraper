@@ -73,3 +73,10 @@ if match:
                                 print_structure(detail_data)
                                 
                                 # Look for phone/email in the data
+                                data_str = json.dumps(detail_data, ensure_ascii=False)
+                                if 'phone' in data_str.lower() or 'تلفن' in data_str:
+                                    print("\n=== Phone found in data ===")
+                                    phone_patterns = [
+                                        r'"phone":\s*"([^"]+)"',
+                                        r'"tel":\s*"([^"]+)"',
+                                        r'"telephone":\s*"([^"]+)"',
