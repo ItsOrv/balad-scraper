@@ -88,3 +88,10 @@ if match:
                                             print(f"  Found: {matches[:3]}")
                                 
                                 if 'email' in data_str.lower() or 'ایمیل' in data_str or 'mail' in data_str.lower():
+                                    print("\n=== Email found in data ===")
+                                    email_patterns = [
+                                        r'"email":\s*"([^"]+)"',
+                                        r'"mail":\s*"([^"]+)"',
+                                        r'mailto:([^"\s<>]+)'
+                                    ]
+                                    for pattern in email_patterns:
