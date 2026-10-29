@@ -80,3 +80,11 @@ if match:
                                         r'"phone":\s*"([^"]+)"',
                                         r'"tel":\s*"([^"]+)"',
                                         r'"telephone":\s*"([^"]+)"',
+                                        r'تلفن[^"]*"([^"]+)"'
+                                    ]
+                                    for pattern in phone_patterns:
+                                        matches = re.findall(pattern, data_str, re.IGNORECASE)
+                                        if matches:
+                                            print(f"  Found: {matches[:3]}")
+                                
+                                if 'email' in data_str.lower() or 'ایمیل' in data_str or 'mail' in data_str.lower():
