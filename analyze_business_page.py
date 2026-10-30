@@ -95,3 +95,11 @@ if match:
                                         r'mailto:([^"\s<>]+)'
                                     ]
                                     for pattern in email_patterns:
+                                        matches = re.findall(pattern, data_str, re.IGNORECASE)
+                                        if matches:
+                                            print(f"  Found: {matches[:3]}")
+                                
+                            # Look for phone/email in HTML
+                            print("\n=== Phone/Email in HTML ===")
+                            phone_matches = re.findall(r'tel:([^"\'<>\s&]+)', detail_html)
+                            email_matches = re.findall(r'mailto:([^"\'<>\s&]+)', detail_html)
