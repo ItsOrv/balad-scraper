@@ -110,3 +110,10 @@ if match:
                                 print("No phone links found (tel:)")
                                 
                             if email_matches:
+                                print(f"Emails found: {list(set(email_matches))[:5]}")
+                            else:
+                                print("No email links found (mailto:)")
+                            
+                            # Look for specific text patterns
+                            print("\n=== Text Patterns ===")
+                            if 'تلفن' in detail_html:
