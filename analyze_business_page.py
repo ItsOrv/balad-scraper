@@ -103,3 +103,10 @@ if match:
                             print("\n=== Phone/Email in HTML ===")
                             phone_matches = re.findall(r'tel:([^"\'<>\s&]+)', detail_html)
                             email_matches = re.findall(r'mailto:([^"\'<>\s&]+)', detail_html)
+                            
+                            if phone_matches:
+                                print(f"Phones found: {list(set(phone_matches))[:5]}")
+                            else:
+                                print("No phone links found (tel:)")
+                                
+                            if email_matches:
