@@ -117,3 +117,11 @@ if match:
                             # Look for specific text patterns
                             print("\n=== Text Patterns ===")
                             if 'تلفن' in detail_html:
+                                # Find context around "تلفن"
+                                tel_contexts = re.findall(r'.{0,50}تلفن.{0,50}', detail_html)
+                                print(f"Found 'تلفن' in HTML ({len(tel_contexts)} times)")
+                                for ctx in tel_contexts[:3]:
+                                    print(f"  Context: {ctx[:80]}...")
+                            
+                            if 'ایمیل' in detail_html or 'email' in detail_html.lower():
+                                print("Found 'ایمیل' or 'email' in HTML")
