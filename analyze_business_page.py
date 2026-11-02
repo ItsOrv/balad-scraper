@@ -125,3 +125,10 @@ if match:
                             
                             if 'ایمیل' in detail_html or 'email' in detail_html.lower():
                                 print("Found 'ایمیل' or 'email' in HTML")
+                            
+                            # Look for specific CSS classes that might contain contact info
+                            print("\n=== CSS Classes ===")
+                            class_patterns = [
+                                r'class="[^"]*phone[^"]*"',
+                                r'class="[^"]*tel[^"]*"',
+                                r'class="[^"]*email[^"]*"',
