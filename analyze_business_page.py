@@ -132,3 +132,11 @@ if match:
                                 r'class="[^"]*phone[^"]*"',
                                 r'class="[^"]*tel[^"]*"',
                                 r'class="[^"]*email[^"]*"',
+                                r'class="[^"]*contact[^"]*"'
+                            ]
+                            for pattern in class_patterns:
+                                matches = re.findall(pattern, detail_html, re.IGNORECASE)
+                                if matches:
+                                    print(f"  Found classes: {list(set(matches))[:5]}")
+                                    
+                    except Exception as e:
