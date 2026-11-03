@@ -140,3 +140,8 @@ if match:
                                     print(f"  Found classes: {list(set(matches))[:5]}")
                                     
                     except Exception as e:
+                        print(f"Error fetching detail page: {e}")
+                        import traceback
+                        traceback.print_exc()
+                    break
+
