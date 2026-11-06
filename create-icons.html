@@ -30,3 +30,10 @@
             const sizes = [16, 48, 128];
             const canvases = [];
             
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                
+                // Background gradient
