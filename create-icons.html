@@ -22,3 +22,11 @@
 <body>
     <h1>ایجاد آیکون‌های افزونه</h1>
     <p>برای ایجاد آیکون‌ها، روی دکمه زیر کلیک کنید:</p>
+    <button onclick="createIcons()">ایجاد آیکون‌ها</button>
+    <div id="canvases"></div>
+    
+    <script>
+        function createIcons() {
+            const sizes = [16, 48, 128];
+            const canvases = [];
+            
