@@ -37,3 +37,11 @@
                 const ctx = canvas.getContext('2d');
                 
                 // Background gradient
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#667eea');
+                gradient.addColorStop(1, '#764ba2');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+                
+                // Text
+                ctx.fillStyle = 'white';
