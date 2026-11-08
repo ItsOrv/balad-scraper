@@ -45,3 +45,10 @@
                 
                 // Text
                 ctx.fillStyle = 'white';
+                ctx.font = `bold ${size * 0.4}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('ب', size / 2, size / 2);
+                
+                // Download
+                canvas.toBlob(blob => {
