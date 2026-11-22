@@ -130,3 +130,10 @@
         <div class="warning">
             <strong>📝 آیکون‌ها:</strong><br>
             آیکون‌های افزونه موجود نیستند (اختیاری). می‌توانید از فایل <code>create-icons.html</code> برای ایجاد آن‌ها استفاده کنید.
+        </div>
+    </div>
+
+    <script>
+        // نمایش مسیر پروژه
+        const path = window.location.pathname.split('/').slice(0, -1).join('/') || '/home/orv/Documents/irani-map-scrapper';
+        document.getElementById('projectPath').textContent = path || 'مسیر پروژه';
