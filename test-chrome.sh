@@ -15,3 +15,10 @@ elif command -v chromium &> /dev/null; then
 elif command -v chromium-browser &> /dev/null; then
     echo "✓ Chromium Browser پیدا شد"
     CHROME_CMD="chromium-browser"
+else
+    echo "⚠ Chrome/Chromium در PATH پیدا نشد"
+    echo "  اما می‌توانید به صورت دستی load کنید"
+    CHROME_CMD=""
+fi
+
+echo ""
