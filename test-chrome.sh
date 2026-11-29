@@ -30,3 +30,10 @@ echo "برای load کردن در Chrome:"
 echo "1. chrome://extensions/ را باز کنید"
 echo "2. Developer mode را فعال کنید"
 echo "3. Load unpacked را بزنید"
+echo "4. این مسیر را انتخاب کنید:"
+echo "   $(pwd)"
+echo "=========================================="
+
+if [ -n "$CHROME_CMD" ]; then
+    echo ""
+    read -p "آیا می‌خواهید Chrome را با صفحه extensions باز کنم? (y/n) " -n 1 -r
