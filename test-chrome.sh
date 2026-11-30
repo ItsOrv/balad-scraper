@@ -37,3 +37,10 @@ echo "=========================================="
 if [ -n "$CHROME_CMD" ]; then
     echo ""
     read -p "آیا می‌خواهید Chrome را با صفحه extensions باز کنم? (y/n) " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        $CHROME_CMD chrome://extensions/ 2>/dev/null &
+        echo "Chrome در حال باز شدن..."
+    fi
+fi
+
