@@ -10,7 +10,7 @@
 
 ## نصب
 
-1. پروژه رو دانلود کنید
+1. پروژه رو clone کنید یا دانلود کنید
 2. Chrome رو باز کنید و به `chrome://extensions/` برید
 3. "Developer mode" رو فعال کنید
 4. "Load unpacked" رو بزنید
@@ -29,26 +29,26 @@
 
 **هشدار:** دکمه دانلود ممکنه باعث کرش مرورگر بشه. با احتیاط استفاده کنید.
 
-## ساختار پروژه
+## ساختار
 
 ```
 irani-map-scrapper/
-├── manifest.json          # تنظیمات افزونه
-├── popup/                 # رابط کاربری
+├── manifest.json
+├── popup/
 │   ├── popup.html
 │   ├── popup.js
 │   └── popup.css
-├── content/               # کد استخراج داده
+├── content/
 │   └── content.js
-├── background/            # مدیریت فرآیند
+├── background/
 │   └── background.js
-├── utils/                 # توابع کمکی
+├── utils/
 │   ├── filters.js
 │   └── csvExporter.js
-└── icons/                 # آیکون‌ها
+└── icons/
 ```
 
-## مشکلات شناخته شده
+## مشکلات
 
 پروژه مشکلات زیادی داره که هنوز حل نشدن. مهم‌ترین‌هاش:
 
